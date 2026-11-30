@@ -26,7 +26,7 @@ const SETS=[
  {key:'glow',tag:'수분 · 광채',en:'Hydration & Glow',title:'데일리 광채 세트',ids:[1,2,3],for:'피부가 칙칙하고 쉽게 건조해지는 고객',talk:'버블토너로 수분과 광채를 채우고, 세럼과 수딩크림으로 가볍게 마무리합니다. 무거운 제형을 싫어하는 고객에게 맞는 구성입니다.'},
  {key:'calm',tag:'진정 · 예민',en:'Soothing & Sensitive',title:'DAILY RELIEF 진정 세트',ids:[5,7,8],for:'열감·붉어짐이 잦고 성분에 민감한 고객',talk:'자극지수 0.00 토너, 시원한 수딩젤, 산뜻한 크림까지. 예민해진 피부를 순하게 진정시키는 구성입니다.'},
  {key:'trouble',tag:'피지 · 트러블',en:'Oil & Blemish-prone',title:'여드름성 피부 맞춤 세트',ids:[0,6,8],for:'번들거림과 트러블 걱정이 함께 있는 고객',talk:'세 제품 모두 여드름성 피부 사용 적합 시험을 마쳤습니다. 세안부터 보습까지 트러블 걱정을 덜어 주는 구성입니다.'},
- {key:'first',tag:'첫 구매 · 선물',en:'Best of SIORÉ',title:'시오레 베스트 3',ids:[0,2,7],for:'시오레를 처음 만나는 고객 · 여행 선물을 찾는 외국인 고객',talk:'대표 세럼과 가장 권하기 쉬운 수딩젤, 그리고 데일리 클렌저. 브랜드를 한 번에 경험할 수 있는 입문 구성입니다.'}
+ {key:'first',tag:'첫 구매 · 선물',en:'Best of SIORÉ',title:'시오레 베스트 3',ids:[1,2,7],for:'시오레를 처음 만나는 고객 · 여행 선물을 찾는 외국인 고객',talk:'수분·광채를 채우는 버블토너, 대표 세럼, 그리고 가장 권하기 쉬운 수딩젤. 브랜드를 한 번에 경험할 수 있는 입문 구성입니다.'}
 ];
 const won=n=>n.toLocaleString('ko-KR')+'원';
 const PBYID=id=>PRODUCTS.find(p=>p.id===id);
