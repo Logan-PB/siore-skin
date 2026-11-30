@@ -11,7 +11,7 @@
 <meta name="twitter:title" content="시오레 제품소개">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://logan-pb.github.io/siore-skin/guides/siore_staff_guide.html">
-<meta property="og:image" content="https://logan-pb.github.io/siore-skin/guides/assets/partner-guide/assets/tablet-cover-art.png">
+<meta property="og:image" content="https://logan-pb.github.io/siore-skin/images/brand/topical-nutrition-blister.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <style>
 @font-face{font-family:Pretendard;src:url('assets/partner-guide/assets/Pretendard-Regular.ttf')}
@@ -24,18 +24,26 @@ a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
 .wrap{max-width:1080px;margin:auto;padding:0 18px}
 /* ── 히어로 ── */
-.top{background:radial-gradient(120% 90% at 85% 0%,#7a5242 0%,#3b2620 60%);color:#fff;padding:34px 0 30px;overflow:hidden}
-.mark{font-weight:700;letter-spacing:.34em;font-size:13px;opacity:.75}
-.top h1{font-size:clamp(28px,6vw,40px);line-height:1.22;letter-spacing:-1.2px;margin:12px 0 8px}
-.top p{margin:0;font-size:14.5px;line-height:1.65;opacity:.8}
-.proofs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:22px}
-.proofs div{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:12px 10px}
-.proofs b{display:block;font-size:clamp(20px,5vw,28px);letter-spacing:-.6px}
+.top{background:#faf9f7;color:var(--ink);overflow:hidden;position:relative}
+.top-grid{display:grid;grid-template-columns:1fr;align-items:center}
+.top-copy{padding:30px 0 0;position:relative;z-index:1}
+.mark{font-weight:700;letter-spacing:.34em;font-size:12px;color:var(--sub)}
+.tn{display:block;margin-top:16px;font-size:clamp(30px,8vw,46px);font-weight:700;letter-spacing:-1.4px;line-height:1.05;color:#c98f78}
+.tn i{font-style:normal;display:block;color:#6b6461;font-weight:400}
+.top h1{font-size:clamp(20px,5vw,26px);letter-spacing:-.6px;margin:16px 0 6px}
+.top p{margin:0;font-size:14px;line-height:1.65;color:var(--sub)}
+.top-img{margin:0 -18px;position:relative}
+.top-img img{display:block;width:100%;height:auto;mix-blend-mode:multiply}
+.top-img::after{content:'';position:absolute;inset:0;background:linear-gradient(#faf9f7 0%,rgba(250,249,247,0) 14%,rgba(250,249,247,0) 80%,#faf9f7 100%)}
+.proofs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:-48px;position:relative;z-index:2}
+.proofs div{background:rgba(255,255,255,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.9);box-shadow:0 8px 24px rgba(120,80,60,.12);border-radius:16px;padding:12px 10px}
+.proofs b{display:block;font-size:clamp(20px,5vw,28px);letter-spacing:-.6px;color:#a5684f}
 .proofs b small{font-size:.5em;margin-left:2px}
-.proofs span{font-size:11.5px;opacity:.78;line-height:1.35;display:block;margin-top:2px}
-.certs{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
-.certs span{display:flex;align-items:center;gap:6px;font-size:11.5px;background:rgba(255,255,255,.1);border-radius:999px;padding:4px 10px 4px 4px}
-.certs img{width:24px;height:24px;background:#fff;border-radius:50%;padding:2px}
+.proofs span{font-size:11.5px;color:var(--sub);line-height:1.35;display:block;margin-top:2px}
+.certs{display:flex;gap:6px;margin-top:12px;padding-bottom:24px;flex-wrap:wrap}
+.certs span{display:flex;align-items:center;gap:6px;font-size:11.5px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 10px 3px 3px}
+.certs img{width:24px;height:24px;border-radius:50%}
+@media(min-width:820px){.top-grid{grid-template-columns:1fr 1.1fr;gap:20px}.top-copy{padding:40px 0}.top-img{margin:0 -18px 0 0}.top-img::after{background:linear-gradient(90deg,#faf9f7 0%,rgba(250,249,247,0) 18%),linear-gradient(#faf9f7 0%,rgba(250,249,247,0) 12%,rgba(250,249,247,0) 82%,#faf9f7 100%)}.proofs{margin-top:0}}
 /* ── 상단 탭 ── */
 nav.tabs{position:sticky;top:0;z-index:5;background:rgba(251,248,246,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 nav.tabs .wrap{display:flex;gap:6px;padding-top:10px;padding-bottom:10px;overflow-x:auto;scrollbar-width:none}
@@ -162,9 +170,15 @@ dialog::backdrop{background:rgba(30,18,14,.5);backdrop-filter:blur(2px)}
 </head>
 <body>
 <header class="top"><div class="wrap">
- <div class="mark">S I O R É</div>
- <h1>시오레 제품소개</h1>
- <p>약사·판매직원용 상담 가이드 · 고민으로 찾고, 제품을 누르면 근거와 권하는 멘트가 열립니다.</p>
+ <div class="top-grid">
+  <div class="top-copy">
+   <div class="mark">S I O R É</div>
+   <span class="tn">Topical Nutrition<i>for skin</i></span>
+   <h1>시오레 제품소개</h1>
+   <p>매일 영양제를 챙기듯, 피부에도 매일의 영양을.<br>고민으로 찾고, 제품을 누르면 근거와 권하는 멘트가 열립니다.</p>
+  </div>
+  <figure class="top-img"><img src="../images/brand/topical-nutrition-blister.jpg" alt="블리스터 캡슐에 담긴 시오레 제품들"></figure>
+ </div>
  <div class="proofs">
   <div><b>34<small>+</small></b><span>제품별 인체적용시험</span></div>
   <div><b>0.00</b><span>피부 자극지수 확인 제품</span></div>
