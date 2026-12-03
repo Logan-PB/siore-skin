@@ -174,7 +174,7 @@
     bubbleToner:['+403%',Q('피부 광채','Skin radiance','肌肤光泽','肌のツヤ'),ONCE(Q('한국피부과학연구원 · 39–63세 여성 22명 · 2025.06–07','Korea dermatology research institute · 22 women aged 39–63 · Jun–Jul 2025','韩国皮肤科学研究院 · 39–63岁女性22名 · 2025.06–07','韓国皮膚科学研究院・39–63歳女性22名・2025.06–07'))],
     essenceToner:['+136.58%',Q('피부 수분량','Skin hydration','肌肤水分','肌の水分量'),GUIDE],
     repairAmpoule:['',Q('여드름성 피부 사용 적합 · 논코메도제닉 시험 완료','Tested for acne-prone skin · non-comedogenic','已完成痘痘肌适用·无致粉刺测试','ニキビ肌使用適合・ノンコメドジェニック試験済み'),GUIDE],
-    serum:['13.60%',Q('피부 탄력','Skin firmness','肌肤弹力','肌のハリ'),GUIDE],
+    serum:['-13.60%',Q('입가주름 · 4주 사용 후','Mouth-area wrinkles · after 4 weeks','嘴角皱纹 · 使用4周后','口元のシワ・4週間使用後'),Q('한국피부과학연구원 · 34–69세 여성 23명 · 2025.06–08','Korea Institute of Dermatological Sciences · 23 women aged 34–69 · Jun–Aug 2025','韩国皮肤科学研究院 · 34–69岁女性23名 · 2025.06–08','韓国皮膚科学研究院・34–69歳女性23名・2025.06–08')],
     soothingCream:['+148.87%',Q('피부 보습량','Skin moisture','肌肤保湿量','肌の保湿量'),GUIDE],
     richCream:['+45.11%',Q('피부 보습','Skin moisture','肌肤保湿','肌の保湿'),GUIDE],
     soothingGel:['+61.23%',Q('피부 수분량','Skin hydration','肌肤水分','肌の水分量'),ONCE(Q('22명 대상 인체적용시험','human application test, 22 participants','22名人体测试','22名ヒト使用試験'))],
@@ -247,11 +247,11 @@
       +'<div class="bx-kicker"><span>'+T(Q('나의 시오레 루틴 카드','My SIORÉ routine card','我的SIORÉ护理卡','わたしのSIORÉルーティンカード'))+'</span>'+(pk.tier?'<em>'+esc(pk.tier)+'</em>':'')+'</div>'
       +'<div class="bx-card">'
         +'<div class="bx-top">'
-          +'<div class="bx-cell bx-brand"><small>Prescription.</small><img src="'+logo+'" alt="SIORÉ"></div>'
+          +'<div class="bx-cell bx-brand"><small>Care Card.</small><img src="'+logo+'" alt="SIORÉ"></div>'
           +'<div class="bx-cell bx-profile"><small>Skin Profile.</small><ul>'
             +'<li class="bx-nmn'+(nmnOn?' is-on':'')+'">'+box(0,nmnOn)+'<b>ANTI-AGING LINE</b></li>'
             +'<li class="bx-rel'+(relOn?' is-on':'')+'">'+box(0,relOn)+'<b>BALANCE(RELIEF) LINE</b></li></ul></div>'
-          +'<div class="bx-cell bx-by"><small>Prescribed by.</small><strong>SIORÉ PHARMACIST LAB.</strong></div>'
+          +'<div class="bx-cell bx-by"><small>Curated by.</small><strong>SIORÉ PHARMACIST LAB.</strong></div>'
         +'</div>'
         +rxInfo()
         +rxDirections()
@@ -444,5 +444,6 @@
   }
   document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-rx-tier]'))setTimeout(syncBox,30);});
   window.__sioreResultUpgrade={apply:apply,mountSignals:mountSignals};
+  window.__siore3={why:whyItems,prod:prod,pname:pname,useRows:useRows,codeInfo:codeInfo,forWhat:forWhat,st:st,fact:FACT,lang:lang};
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mountSignals);else mountSignals();
 })();
