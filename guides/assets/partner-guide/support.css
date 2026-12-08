@@ -187,3 +187,8 @@ dialog.ref-dialog .close{position:absolute;top:10px;right:10px;z-index:2;width:3
 }
 .ed-cert b{font-size:11px;min-width:22px;text-align:center;color:#fff}
 .pv-certs .cert-note{font-weight:500;color:#8b766c;font-size:.9em}
+/* 2026-12 세로 사진도 설명 문구가 잘리지 않게: 사진이 남는 높이에 맞춰 줄어듦 */
+dialog.ref-dialog[open]{display:flex;flex-direction:column;max-height:92vh;max-height:92svh}
+dialog.ref-dialog #detail-body{display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
+dialog.ref-dialog #detail-body>img{flex:1 1 auto;min-height:0;max-height:none;height:auto}
+dialog.ref-dialog .ref-dbody{flex:none}
