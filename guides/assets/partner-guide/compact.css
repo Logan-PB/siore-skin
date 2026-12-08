@@ -232,3 +232,5 @@ header nav a[aria-current=page]{background:#3b2620!important;color:#fff!importan
 @media(max-width:820px){.ps-row{grid-template-columns:repeat(6,1fr)}.ps-row figure{grid-column:span 2}.ps-row figure:nth-child(4),.ps-row figure:nth-child(5){grid-column:span 3}.ps-row figure:nth-last-child(-n+2){grid-column:1/-1;justify-content:flex-start}}
 /* 모바일: 아마존 · MoCRA 한 줄 */
 @media(max-width:820px){.ps-row figure:nth-last-child(-n+2){grid-column:span 3!important;flex-direction:column;text-align:center;justify-content:flex-start;gap:6px}.ps-amz .pp-logo{width:72px;height:38px}.ps-amz .pp-logo svg{width:58px}}
+/* 메뉴 5개: 좁은 화면은 짧은 이름 */
+@media(max-width:480px){header nav .nl{display:none!important}header nav .ns{display:inline!important}header nav a{padding:7px 9px!important}}
