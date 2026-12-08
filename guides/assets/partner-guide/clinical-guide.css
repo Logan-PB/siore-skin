@@ -35,3 +35,10 @@ html body #siore-clinical-popup .product-row{border-top:1px solid #e5e5e5;paddin
 html body #siore-clinical-popup .product-row a{background:#111!important;box-shadow:none;border-radius:8px}
 html body #siore-clinical-popup .clinical-tabs,html body #siore-clinical-popup .popup-footer{background:#fff}html body #siore-clinical-popup .clinical-tabs button{border-radius:8px;border-color:#e5e5e5;color:#333}
 html body #siore-clinical-popup .clinical-tabs button[aria-pressed=true]{background:#f05a28;border-color:#f05a28}
+/* 2026-12 배너 왼쪽 제형·도포 컷 + 돼지꼬리 화살표 */
+html body #siore-clinical-popup .tex-cap{position:relative;margin:0 0 18px;height:190px;border-radius:14px;overflow:hidden;background:#eee}
+html body #siore-clinical-popup .tex-cap img{width:100%;height:100%;object-fit:cover;object-position:var(--tx) var(--ty);display:block}
+html body #siore-clinical-popup .tex-arrow{position:absolute;left:calc(var(--tx) - 1.5%);top:calc(var(--ty) - 28.5%);width:46%;height:32%;filter:drop-shadow(0 1px 2px rgba(0,0,0,.4))}
+html body #siore-clinical-popup .tex-dot{position:absolute;left:calc(var(--tx) - 9px);top:calc(var(--ty) - 9px);width:18px;height:18px;border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 2px rgba(240,90,40,.9)}
+html body #siore-clinical-popup .tex-cap figcaption{position:absolute;right:10px;top:10px;padding:7px 12px;border-radius:10px;background:#fff;font-size:10.5px;color:#555;line-height:1.35;box-shadow:0 6px 16px -8px rgba(0,0,0,.4)}
+html body #siore-clinical-popup .tex-cap figcaption b{display:block;font-size:13px;color:#f05a28}
