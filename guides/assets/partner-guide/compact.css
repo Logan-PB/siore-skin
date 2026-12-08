@@ -173,3 +173,62 @@ strong.rrp{display:block!important;position:static!important;height:auto!importa
 @media(max-width:820px){.cr-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:650px){.pv-social a{flex:1 1 calc(50% - 8px);padding:8px 10px 8px 8px}.pv-social .sn-vid{flex-basis:100%}.creators{padding-top:46px}.cr-card{padding:12px;border-radius:14px}.cr-play{width:46px;height:46px;font-size:16px}.cr-name{font-size:13px}.cr-meta{font-size:11px}}
 .pv-cta.one{grid-template-columns:1fr}
+
+/* 2026-12 메인 히어로: 모델 사진 → 블리스터 캡슐(바르는 피부 영양제) */
+.pv-photo{background:#f6eee8 url(assets/brand-ig/blister-box.jpg) 62% 78%/cover no-repeat;background-blend-mode:multiply;clip-path:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12%);mask-image:linear-gradient(90deg,transparent 0,#000 12%)}
+.pv-cut{display:none}
+.pv-mphoto{background:#f6eee8 url(assets/brand-ig/blister-box.jpg) 60% 70%/cover no-repeat;background-blend-mode:multiply}
+
+
+/* 2026-12 헤더 보조문구 + 근거 스트립(인증마크+문구, 한 줄 반투명) */
+.pv-tag{margin:-4px 0 14px;font-size:18px;font-weight:600;color:#5b4037;letter-spacing:-.02em}
+.pv-tag b{font-weight:800;color:#3b2620;background:linear-gradient(transparent 62%,rgba(212,149,123,.38) 0)}
+.pv-tag em{font-style:normal;font-weight:800;color:#a8634c}
+.pv-inner .pv-cta{max-width:600px;margin-top:22px}
+.pv-strip{margin-top:34px;padding:16px 20px 18px;border-radius:24px;background:rgba(255,252,250,.58);border:1px solid rgba(255,255,255,.85);box-shadow:0 24px 50px -30px rgba(90,52,40,.55);-webkit-backdrop-filter:blur(16px) saturate(1.15);backdrop-filter:blur(16px) saturate(1.15)}
+.ps-h{display:flex;align-items:center;gap:14px;margin:0 0 12px;font-size:11px;font-weight:700;color:#a5684f;letter-spacing:.04em}
+.ps-h b{font-size:14px;color:#3b2620;letter-spacing:-.02em;margin-right:auto}
+.ps-h span{padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.8)}
+.ps-h span.g{color:#24406e}
+.ps-row{display:flex;align-items:center;gap:6px}
+.ps-row figure{flex:1;min-width:0;margin:0;display:flex;align-items:center;gap:10px;padding:6px 8px}
+.ps-row img,.ps-row .pp-ic{flex:none;width:42px;height:42px;border-radius:50%;object-fit:contain;background:#fff;box-shadow:0 6px 14px -10px rgba(110,66,50,.6)}
+.ps-row .pp-ic{display:grid;place-items:center;text-align:center;font-style:normal;font-weight:800;font-size:13px;color:#8f4a35;background:#fbeee7;line-height:1.05}
+.ps-row .pp-amz{font-size:8.5px;color:#fff;background:#3b2620}
+.ps-row .pp-fda{font-size:8.5px;color:#fff;background:#24406e}
+.ps-row figcaption{font-size:10.5px;color:#7d6559;line-height:1.35}
+.ps-row figcaption b{display:block;font-size:12px;color:#3b2620;letter-spacing:-.03em;white-space:nowrap}
+.ps-div{flex:none;width:1px;align-self:stretch;margin:4px 6px;background:linear-gradient(transparent,#d9bfb2,transparent)}
+@media(max-width:1100px){.ps-row{flex-wrap:wrap}.ps-row figure{flex:1 1 30%}.ps-div{flex-basis:100%;height:1px;width:auto;margin:2px 0}.ps-h span{display:none}}
+@media(max-width:820px){.pv-tag{font-size:15px}.pv-strip{padding:14px}.ps-row figure{flex:1 1 45%;padding:6px 2px}.ps-row figcaption b{white-space:normal}}
+
+/* 2026-12 상단 메뉴: 모노톤 프리미엄 */
+header nav{padding:5px!important;gap:2px!important;border-radius:99px;background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.9);box-shadow:0 10px 30px -18px rgba(59,38,32,.45);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+header nav a{padding:10px 18px!important;border:0!important;border-radius:99px!important;color:#6f564c!important;background:transparent!important;font-weight:600;letter-spacing:-.01em;transition:background .2s,color .2s}
+header nav a:hover{color:#3b2620!important;background:rgba(59,38,32,.06)!important}
+header nav a[aria-current=page]{background:#3b2620!important;color:#fff!important;font-weight:700}
+@media(max-width:820px){header nav{padding:4px!important}header nav a{padding:7px 9px!important;font-size:11.5px!important}}
+/* 2026-12 제품 인증 박스를 첫 화면 하단 라인에 고정 */
+@media(min-width:821px){
+.pv-hero{min-height:100svh;display:flex}
+.pv-inner{flex:1;width:100%;margin:0 auto!important;display:flex;flex-direction:column;padding-bottom:28px!important}
+.pv-strip{margin-top:auto}
+.pv-inner .pv-social{margin-bottom:28px}
+}
+
+/* 2026-12 제품 인증 확정안(시안 2): 왼쪽 글 영역 안, 국내 5 · 해외 2 두 줄 */
+@media(min-width:821px){.pv-strip{max-width:min(600px,46vw);margin-left:0}}
+.ps-h span{display:none!important}
+.ps-row{display:grid!important;grid-template-columns:repeat(10,1fr);gap:8px 4px}
+.ps-row::before{content:'국내 시험·인증';grid-column:1/-1;font-size:11px;font-weight:700;color:#a5684f}
+.ps-row figure{grid-column:span 2;flex-direction:column;text-align:center;gap:6px;padding:2px 0}
+.ps-row figcaption{font-size:10px}
+.ps-row figcaption b{white-space:normal;font-size:11.5px}
+.ps-div{display:block!important;grid-column:1/-1;height:1px;width:auto!important;margin:2px 0!important;background:linear-gradient(90deg,transparent,#d9bfb2,transparent)}
+.ps-row figure:nth-last-child(-n+2){grid-column:span 5;flex-direction:row;text-align:left;justify-content:center;gap:10px}
+.ps-row .pp-cool{background:#e6f1f6;color:#2f6f8f;font-size:11px;letter-spacing:-.03em}
+.ps-amz .pp-logo{flex:none;display:grid;place-items:center;width:84px;height:42px;border-radius:12px;background:#fff;box-shadow:0 6px 14px -10px rgba(110,66,50,.6)}
+.ps-amz .pp-logo svg{width:68px;height:auto}
+@media(max-width:820px){.ps-row{grid-template-columns:repeat(6,1fr)}.ps-row figure{grid-column:span 2}.ps-row figure:nth-child(4),.ps-row figure:nth-child(5){grid-column:span 3}.ps-row figure:nth-last-child(-n+2){grid-column:1/-1;justify-content:flex-start}}
+/* 모바일: 아마존 · MoCRA 한 줄 */
+@media(max-width:820px){.ps-row figure:nth-last-child(-n+2){grid-column:span 3!important;flex-direction:column;text-align:center;justify-content:flex-start;gap:6px}.ps-amz .pp-logo{width:72px;height:38px}.ps-amz .pp-logo svg{width:58px}}

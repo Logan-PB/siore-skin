@@ -1,0 +1,37 @@
+/* 거래안내(파트너 가이드)용 임상 홍보배너 톤 — 상담링크 배너를 가이드 디자인(아이보리·브라운·Pretendard)에 맞춤 */
+#siore-clinical-popup{border-radius:28px;background:#fffaf7;color:#3b2620;font-family:Pretendard,sans-serif;box-shadow:0 40px 120px -30px rgba(59,38,32,.65)}
+#siore-clinical-popup::backdrop{background:rgba(59,38,32,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#siore-clinical-popup .clinical-tabs{background:#fffaf7;padding-top:20px}
+#siore-clinical-popup .clinical-tabs button{border-color:#ecdcd3;color:#6f564c;font-weight:600;background:#fff}
+#siore-clinical-popup .clinical-tabs button[aria-pressed=true]{background:#3b2620;border-color:#3b2620;color:#fff}
+#siore-clinical-popup .banner{--accent:#a8634c;--soft:#f6ebe5;--deep:#3b2620;background:radial-gradient(120% 90% at 100% 0,#f3e3da 0,transparent 55%),linear-gradient(160deg,#fffaf7 40%,#f6ebe5)}
+#siore-clinical-popup .banner.cool{--accent:#2f6f8f;--soft:#e8f1f4;--deep:#24406e;background:radial-gradient(120% 90% at 100% 0,#e3eef2 0,transparent 55%),linear-gradient(160deg,#fbfbfa 40%,#eef3f3)}
+#siore-clinical-popup .banner.duo{--accent:#9b5a43;--soft:#f3e6df;--deep:#3b2620}
+#siore-clinical-popup .banner.cleanse{--accent:#b06d55;--soft:#f6ebe5;--deep:#3b2620}
+#siore-clinical-popup .banner-brand{letter-spacing:.32em;font-weight:600}
+#siore-clinical-popup h2{font-weight:800;letter-spacing:-.045em}
+#siore-clinical-popup .evidence{border:1px solid #efe0d8;border-radius:18px;box-shadow:0 18px 40px -30px rgba(110,66,50,.55)}
+#siore-clinical-popup .product-row a{border-radius:99px;padding:14px 22px;font-weight:700;background:linear-gradient(90deg,#d4957b,#a86a55);box-shadow:0 12px 24px -14px rgba(120,60,40,.75)}
+#siore-clinical-popup .cool .product-row a{background:linear-gradient(90deg,#5f9bb5,#2f6f8f)}
+#siore-clinical-popup .condition{color:#8a7368}
+#siore-clinical-popup .popup-footer{background:#fffaf7;border-top-color:#f0e3dc;color:#7d6559}
+#siore-clinical-popup .close{background:rgba(255,255,255,.85);color:#3b2620;border-color:#fff}
+#siore-clinical-launch{left:auto;right:18px;bottom:18px;border:0;padding:13px 20px;border-radius:99px;color:#fff;font:700 13px Pretendard,sans-serif;background:linear-gradient(90deg,#d4957b,#a86a55);box-shadow:0 14px 28px -12px rgba(120,60,40,.8)}
+@media(max-width:699px){#siore-clinical-launch{right:12px;bottom:12px;padding:10px 14px;font-size:11.5px}}
+#siore-clinical-popup button:focus-visible,#siore-clinical-popup a:focus-visible{outline:2px solid #d4957b;outline-offset:2px}
+#siore-clinical-launch{display:none!important}
+
+/* 2026-12 배너 확정안(시안 1 · 상세페이지형): 흰 바탕 · 블랙 타이포 · 오렌지 라벨 */
+html body #siore-clinical-popup{border-radius:16px;background:#fff;color:#111}
+html body #siore-clinical-popup::backdrop{background:rgba(17,17,17,.6)}
+html body #siore-clinical-popup .banner{--accent:#f05a28;--soft:#fff;--deep:#111;background:#fff!important}
+html body #siore-clinical-popup .banner.cool{--accent:#f05a28;--deep:#111}
+html body #siore-clinical-popup .banner-brand{color:#111;letter-spacing:.28em;border-bottom:1px solid #111;padding-bottom:14px}
+html body #siore-clinical-popup .eyebrow{display:inline-block;padding:6px 12px;border-radius:99px;background:#f05a28;color:#fff;letter-spacing:.06em}
+html body #siore-clinical-popup h2{color:#111}html body #siore-clinical-popup h2 em{color:#111;background:linear-gradient(transparent 64%,rgba(240,90,40,.25) 0)}
+html body #siore-clinical-popup .metric strong{color:#f05a28}
+html body #siore-clinical-popup .evidence{border:1px solid #e5e5e5;border-radius:8px;box-shadow:none}html body #siore-clinical-popup .evidence-head{background:#111;color:#fff}
+html body #siore-clinical-popup .product-row{border-top:1px solid #e5e5e5;padding-top:16px}html body #siore-clinical-popup .product-row small{color:#f05a28}
+html body #siore-clinical-popup .product-row a{background:#111!important;box-shadow:none;border-radius:8px}
+html body #siore-clinical-popup .clinical-tabs,html body #siore-clinical-popup .popup-footer{background:#fff}html body #siore-clinical-popup .clinical-tabs button{border-radius:8px;border-color:#e5e5e5;color:#333}
+html body #siore-clinical-popup .clinical-tabs button[aria-pressed=true]{background:#f05a28;border-color:#f05a28}
