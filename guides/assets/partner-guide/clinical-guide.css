@@ -42,3 +42,6 @@ html body #siore-clinical-popup .tex-arrow{position:absolute;left:calc(var(--tx)
 html body #siore-clinical-popup .tex-dot{position:absolute;left:calc(var(--tx) - 9px);top:calc(var(--ty) - 9px);width:18px;height:18px;border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 2px rgba(240,90,40,.9)}
 html body #siore-clinical-popup .tex-cap figcaption{position:absolute;right:10px;top:10px;padding:7px 12px;border-radius:10px;background:#fff;font-size:10.5px;color:#555;line-height:1.35;box-shadow:0 6px 16px -8px rgba(0,0,0,.4)}
 html body #siore-clinical-popup .tex-cap figcaption b{display:block;font-size:13px;color:#f05a28}
+
+/* 거래안내: 클렌징밀크 탭 맨 앞 */
+html body #siore-clinical-popup .clinical-tabs button[data-clinical="3"]{order:-1}
