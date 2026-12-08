@@ -234,3 +234,25 @@ header nav a[aria-current=page]{background:#3b2620!important;color:#fff!importan
 @media(max-width:820px){.ps-row figure:nth-last-child(-n+2){grid-column:span 3!important;flex-direction:column;text-align:center;justify-content:flex-start;gap:6px}.ps-amz .pp-logo{width:72px;height:38px}.ps-amz .pp-logo svg{width:58px}}
 /* 메뉴 5개: 좁은 화면은 짧은 이름 */
 @media(max-width:480px){header nav .nl{display:none!important}header nav .ns{display:inline!important}header nav a{padding:7px 9px!important}}
+
+/* 2026-12 메인 브랜드 영상 (세로 9:16, 무음 반복) */
+.pv-photo{background:#efe6df!important}
+.pv-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%}
+.pv-mphoto{overflow:hidden;background:#efe6df!important}
+.pv-mphoto span{z-index:2}
+@media(max-width:820px){.pv-mphoto{height:auto!important;aspect-ratio:4/5}}
+/* 2026-12 메인 영상: 오른쪽 독립 박스 (왼쪽 문구·인증과 분리) */
+@media(min-width:821px){
+.pv-photo{inset:auto!important;top:96px!important;bottom:28px!important;left:max(calc(50% + 110px),730px)!important;right:max(calc((100% - 1180px)/2 + 42px),32px)!important;width:auto!important;border-radius:28px;overflow:hidden;-webkit-mask-image:none!important;mask-image:none!important;clip-path:none!important;box-shadow:0 30px 60px -30px rgba(59,38,32,.55);border:1px solid rgba(255,255,255,.8)}
+.pv-vid{object-position:center 40%}
+.pv-cut{display:none!important}
+}
+/* 2026-12 상단 메뉴: 모든 페이지 흰 띠로 분리 */
+body[data-page] header,body[data-page=brand] header,body[data-page=products] header{position:sticky!important;top:0;left:auto;right:auto;background:#fff!important;border-bottom:1px solid #eee5df!important;z-index:20}
+body[data-page] header nav{box-shadow:none;border-color:#eee5df;background:#faf6f3}
+body[data-page=brand] .pv-hero{margin-top:-46px}
+@media(min-width:821px){body[data-page=brand] .pv-inner{padding-top:30px!important;padding-bottom:20px!important}body[data-page=brand] .pv-inner .pv-social{margin-bottom:18px}body[data-page=brand] .pv-strip{margin-top:auto}.pv-photo{top:24px!important}.pv-hero{min-height:calc(100svh - 82px)!important}}
+@media(max-width:820px){body[data-page=brand] .pv-inner{padding-top:30px!important}}
+
+/* 모바일: 메인 브랜드 영상 가로형(16:9)으로 */
+@media(max-width:820px){.pv-mphoto{aspect-ratio:16/9!important;height:auto!important}.pv-mphoto .pv-vid{object-position:center 42%}}
