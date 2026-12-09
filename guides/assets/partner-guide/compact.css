@@ -264,3 +264,114 @@ body[data-page=brand] .pv-hero{margin-top:-46px}
 .pv-h1{font-size:clamp(36px,4.6vw,54px)!important}
 .pv-strip{max-width:none!important}
 }
+
+/* 2026-12 PC 와이드(1280px+): 양옆 여백 활용 — 컨테이너 확장, 영상 박스 확대 */
+@media(min-width:1280px){
+.pv-hero{--W:min(1640px,calc(100vw - 128px));--VW:min(calc(var(--W)*.44),calc((100svh - 134px)*.8))}
+.pv-inner{width:100%;max-width:var(--W)!important;padding-left:0!important;padding-right:calc(var(--VW) + 64px)!important}
+.pv-photo{left:auto!important;width:var(--VW)!important;right:calc((100vw - var(--W))/2)!important}
+.pv-h1{font-size:clamp(52px,3.7vw,70px)!important}
+.pv-lead{max-width:720px!important;font-size:17px!important}
+.pv-tag{font-size:clamp(17px,1.15vw,20px)!important}
+.pv-strip{max-width:none!important}
+}
+@media(min-width:1280px){
+body[data-page=brand] .pv-inner{display:flex;flex-direction:column;justify-content:center}
+body[data-page=brand] .pv-strip{margin-top:34px!important}
+}
+
+/* 2026-12 히어로: 태그라인 최상단(오렌지) + 대표약사 사진 */
+body[data-page=brand] .pv-inner>.pv-tag{order:-1;margin:0 0 22px;color:#d0642a;font-weight:700;letter-spacing:-.4px;font-size:clamp(18px,4.6vw,22px)!important;line-height:1.35}
+body[data-page=brand] .pv-inner>.pv-tag b,body[data-page=brand] .pv-inner>.pv-tag em{color:inherit;font-style:normal;background:none;font-weight:800}
+.pv-founders{display:none}
+@media(min-width:1280px){
+body[data-page=brand] .pv-inner>.pv-tag{font-size:clamp(26px,1.95vw,36px)!important;letter-spacing:-.7px;margin-bottom:30px;white-space:nowrap}
+.pv-head{display:grid;grid-template-columns:clamp(220px,15vw,280px) 1fr;gap:clamp(24px,1.8vw,34px);align-items:center;margin-bottom:24px}
+.pv-founders{display:block;position:relative;margin:0;height:auto;aspect-ratio:14/15;border-radius:26px;overflow:hidden;background:#f4f3ef url(assets/brand/founders.jpg) 16% 100%/auto 88% no-repeat;box-shadow:0 26px 50px -28px rgba(90,52,38,.6);border:3px solid #fff}
+.pv-founders figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 12px 13px;background:linear-gradient(transparent,rgba(59,38,32,.85));color:#fff;text-align:center;font-size:12px;line-height:1.45}
+.pv-founders figcaption b{display:block;font-size:13.5px}
+.pv-head .pv-h1{font-size:clamp(38px,2.7vw,52px)!important;margin-bottom:0}
+}
+
+/* 2026-12 상단 메뉴 띠지: 블랙 바탕 · 화이트 글씨 · 현재 페이지만 오렌지 */
+body[data-page] header,body[data-page=brand] header,body[data-page=products] header{background:#141110!important;border-bottom:1px solid #141110!important}
+header .wordmark{display:block;width:118px;height:31px;font-size:0!important;color:transparent!important;background:url(assets/logo-white.svg) left center/contain no-repeat}
+body[data-page] header nav,header nav{background:transparent!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:0!important}
+header nav a,body[data-page] header nav a{color:#fff!important;background:transparent!important;font-weight:600}
+header nav a:hover{color:#f39a62!important;background:transparent!important}
+header nav a[aria-current=page],body[data-page] header nav a[aria-current=page]{color:#f08a4b!important;background:transparent!important;font-weight:800}
+@media(max-width:650px){header .wordmark{width:86px;height:23px}}
+@media(min-width:821px){header nav a,body[data-page] header nav a{font-size:clamp(17px,1.47vw,28px)!important;padding:10px clamp(12px,1vw,20px)!important;letter-spacing:-.02em}header{height:clamp(82px,4.8vw,92px)!important}}
+
+/* 2026-12 배경: 쿨 그레이 (누런 톤 제거) — 카드는 흰색 */
+body,body[data-page]{background:#f5f6f7!important;background-image:none!important}
+body[data-page=brand] .pv-hero,body[data-page=products] .pc-hero{background:#f5f6f7!important}
+.pv-strip,.pc-card,.pc-split,.sku-entry,.ps-row figure{background-color:#fff!important}
+
+/* 2026-12 페이지 첫 줄 위치 통일 (메뉴 띠 아래 PC 약 50px · 모바일 약 32px) */
+.sc-hero{padding-top:0!important}
+.sp-hero{align-items:start!important}
+.sns-top{align-items:start!important}
+@media(min-width:821px){
+body[data-page=brand] .pv-inner{padding-top:49px!important}
+.pc-stage .pc-copy{top:51px!important;transform:none!important}
+.sns-hero{padding-top:97px!important}
+}
+@media(max-width:820px){
+body[data-page=brand] .pv-inner{padding-top:52px!important}
+.pc-stage .pc-copy{padding-top:29px!important}
+.sns-hero{padding-top:47px!important}
+header nav a,body[data-page] header nav a{font-size:13px!important}
+}
+@media(max-width:480px){header nav a,body[data-page] header nav a{font-size:12px!important}}
+
+/* 2026-12 모바일 줄바꿈 정리: 단어 단위로만 넘기고, 짧은 꼬리 줄 방지 */
+main h1,main h2,main h3,main p,main li,main small,main strong,main b,main em,main span,main figcaption,main a,main button{word-break:keep-all;text-wrap:pretty}
+main h1,main h2,main h3{text-wrap:balance}
+@media(max-width:820px){
+body[data-page=brand] .pv-inner>.pv-tag{white-space:nowrap;font-size:min(3.95vw,22px)!important;letter-spacing:-.5px}
+.pc-meta,.pc-eyebrow,.pc-inner,.core-sum{white-space:nowrap}
+.pc-meta{font-size:9px!important;letter-spacing:.02em!important;overflow:hidden;text-overflow:ellipsis}
+.core-sum{font-size:12px!important}
+.sns-stat b,[class*=stat] b{white-space:nowrap}
+}
+@media(min-width:821px){.pc-stage .pc-copy{top:47px!important}.sns-hero{padding-top:47px!important}}
+@media(min-width:651px) and (max-width:820px){.pc-stage .pc-copy{padding-top:47px!important}}
+/* 모바일: 제품 썸네일 줄 — 가로 스크롤 없이 한 행에 전부 */
+@media(max-width:650px){
+.pc-thumbs,.ps-rel .pc-thumbs{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;overflow:visible!important;gap:5px!important;padding-bottom:0!important}
+.ps-rel .pc-thumbs{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.pc-thumbs button{flex:none!important;padding:7px 3px 8px!important;border-radius:11px!important;min-width:0}
+.pc-thumbs span{height:58px!important}.pc-thumbs img{max-height:54px!important}
+.pc-thumbs b{font-size:10px!important;line-height:1.25!important;letter-spacing:-.03em}
+.pc-thumbs small{display:none!important}
+.pc-thumbs strong.rrp{font-size:0!important;margin-top:3px!important}.pc-thumbs strong.rrp b{font-size:10px!important}
+.pc-split{overflow:visible!important}
+.pc-side-h{flex-wrap:wrap;row-gap:4px}
+.pc-side-h a{margin-left:auto;white-space:nowrap}
+.sns-cards>*{min-width:0}
+}
+/* PC: 제품 히어로는 사진 위 문구라 얼굴과 겹치지 않게 기존 위치 유지 */
+@media(min-width:821px){.pc-stage .pc-copy{top:50%!important;transform:translateY(-62%)!important}}
+@media(max-width:650px){.snc-top small{display:none!important}.snc-top span{white-space:nowrap;font-size:12px!important;overflow:hidden;text-overflow:ellipsis}}
+@media(min-width:651px) and (max-width:820px){
+.pc-thumbs,.ps-rel .pc-thumbs{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;overflow:visible!important;gap:8px!important}
+.ps-rel .pc-thumbs{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.pc-thumbs button{flex:none!important;min-width:0}
+.pc-thumbs small{display:none!important}
+}
+@media(max-width:820px){.pc-stage .pc-copy{background:#f5f6f7!important}}
+
+/* 2026-12 페이지 내 바로가기 칩: 눌러지는 버튼처럼 + 모바일 한 줄 */
+nav.sp-jump{display:flex!important;flex-wrap:nowrap!important;gap:8px!important;margin-top:22px}
+nav.sp-jump a{display:inline-flex!important;align-items:center;gap:6px;white-space:nowrap;font-size:14px!important;font-weight:700;color:#2b211d!important;padding:11px 16px!important;border:1.5px solid #2b211d!important;border-radius:12px!important;background:#fff!important;box-shadow:0 6px 14px -10px rgba(30,20,15,.55);transition:background .15s,color .15s,transform .15s}
+nav.sp-jump a::after{content:"↓";font-size:12px;opacity:.7}
+nav.sp-jump a:hover{background:#2b211d!important;color:#fff!important;transform:translateY(-1px)}
+nav.sp-jump a[data-save]{background:#d0642a!important;border-color:#d0642a!important;color:#fff!important}
+nav.sp-jump a[data-save]::after{content:"⤓";opacity:1}
+@media(max-width:650px){
+nav.sp-jump{gap:5px!important}
+nav.sp-jump a{flex:1 1 auto;justify-content:center;font-size:12px!important;padding:10px 6px!important;border-radius:10px!important;letter-spacing:-.03em;gap:3px}
+nav.sp-jump a::after{font-size:10px}
+}
+@media(max-width:420px){nav.sp-jump{gap:4px!important}nav.sp-jump a{font-size:11.5px!important;padding:10px 4px!important}nav.sp-jump a::after{display:none}nav.sp-jump a[data-save]::after{display:inline}}

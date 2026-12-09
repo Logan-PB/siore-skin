@@ -3,7 +3,7 @@
    · 링크 끝에 ?edit 를 붙이면 편집모드 → 저장 시 GitHub 저장소(content.json, 사진)에 바로 기록됩니다.
    · 저장 열쇠(GitHub 토큰)는 관리자 브라우저에만 보관됩니다. */
 const GH={owner:'logan-pb',repo:'siore-skin',branch:'main',base:'guides/assets/partner-guide/'};
-let HERO={eyebrow:'TOPICAL NUTRITION FOR SKIN',title:'반복되는 피부 고민,<br><em>약국에서 상담받는</em><br>바르는 피부 영양 스킨케어.',lead:'영양제를 챙기듯, 피부에도 필요한 영양을 바르는 방식으로. 약사가 설계한 시오레는 피부 고민별 상담 도구와 제품별 인체적용시험 근거로 약국에서 바로 설명할 수 있습니다.'};
+let HERO={eyebrow:'TOPICAL NUTRITION FOR SKIN',title:'반복되는 피부 고민,<br><em>약국에서 상담받는</em><br>바르는 피부 영양 스킨케어.',lead:'영양제를 챙기듯, 피부에도 필요한 영양을 바르는 방식으로. 약사가 설계한 시오레는 피부 고민별 상담 도구와 제품별 임상(인체적용시험) 결과로 약국에서 바로 설명할 수 있습니다.'};
 const EDIT=new URLSearchParams(location.search).has('edit');
 let TEXTS={};let CERT_SIZE=56;const setCert=()=>document.documentElement.style.setProperty('--cert',CERT_SIZE+'px');let pendingUploads={};/* src → base64 */let dirty=false;
 async function loadContent(){try{const r=await fetch('assets/partner-guide/content.json?t='+Date.now(),{cache:'no-store'});if(r.ok){const c=await r.json();if(c.hero)HERO=c.hero;if(Array.isArray(c.setups)&&c.setups.length)SETUPS=c.setups;if(c.texts)TEXTS=c.texts;if(c.certSize)CERT_SIZE=c.certSize;}}catch(e){}setCert();watchApp();if(EDIT)setupEditor();}

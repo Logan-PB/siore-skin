@@ -66,3 +66,16 @@
 .sns-video .sv-wide{display:none}
 @media(max-width:900px){.sns-video{aspect-ratio:16/9;max-width:none!important;border-width:4px;border-radius:18px}.sns-video .sv-tall{display:none}.sns-video .sv-wide{display:block}
 .sns-video figcaption{flex-direction:row;align-items:center;justify-content:space-between;padding:24px 12px 10px}.sns-video figcaption span{display:none}.sns-video figcaption b{font-size:13px}.sns-full{margin-top:0;padding:8px 10px;font-size:11px}}
+
+/* 2026-12 마케팅·SNS: 다른 페이지와 같은 쿨 그레이 + 흰 카드 테마 */
+.sns-hero{background:#f5f6f7!important;color:#2b211d!important}
+.sns-hero h1{color:#2b211d}
+.sns-eye{color:#c0571f!important}
+.sns-hero p{color:#6b6360}
+.sns-card{background:#fff!important;border:1px solid #e6e7ea!important;color:#2b211d!important;box-shadow:0 14px 30px -24px rgba(30,25,20,.45)}
+.sns-card em,.snc-top small{color:#8a817d!important}
+.sns-pts li{background:#fff!important;border:1px solid #e6e7ea!important;color:#6b6360!important}
+.sns-pts b{color:#2b211d!important}
+.sns-video{border-color:#fff!important;box-shadow:0 30px 60px -30px rgba(30,20,15,.55)!important}
+.sns-row,.sv-nums div{border-color:#e6e7ea!important}
+.sns-video figcaption,.sns-video figcaption b{color:#fff!important}

@@ -45,11 +45,36 @@ function sellSet(set,i){const items=set.ids.map(PBYID);const total=items.reduce(
  <div class="ss-total"><span>권장 소비자가 합계</span><strong>${won(total)}</strong></div>
  <p class="ss-add">＋ 이너뷰티를 함께 찾는 고객에게는 <a href="#" data-sc-pdrn>마시는 PDRN 200</a></p></article>`}
 function selling(){const nmn=[0,1,2,3,4],dr=[5,6,7,8];
- return `<section class="sc-hero"><span class="overline">SELLING CARD</span><h1>피부 고민에서 제품까지,<br><em>한 장으로 설명합니다.</em></h1><p>제품마다 핵심 성분, 어울리는 고객, 대표 시험 결과, 권하는 말까지 정리했습니다. 매대 옆에 두고 상담에 바로 쓰세요.</p><nav class="sp-jump"><a href="#" data-jump="sc-nmn">NMN LINE</a><a href="#" data-jump="sc-dr">DAILY RELIEF</a><a href="#" data-jump="sc-sets">피부 고민별 기초세트</a><a href="#" class="sc-print" data-print>인쇄하기</a></nav></section>
+ return `<section class="sc-hero"><span class="overline">SELLING CARD</span><h1>피부 고민에서 제품까지,<br><em>한 장으로 설명합니다.</em></h1><p>제품마다 핵심 성분, 어울리는 고객, 대표 시험 결과, 권하는 말까지 정리했습니다. 매대 옆에 두고 상담에 바로 쓰세요.</p><nav class="sp-jump"><a href="#" data-jump="sc-nmn">NMN LINE</a><a href="#" data-jump="sc-dr">DAILY RELIEF</a><a href="#" data-jump="sc-sets">고민별 기초세트</a><a href="#" class="sc-print" data-save>이미지 저장</a></nav></section>
  <section class="sc-block" id="sc-nmn"><div class="sc-lhead"><span class="dot d-n"></span><b>NMN LINE</b><small>탄력 · 광채 · 보습 — 피부 에너지를 채우는 NMN 루틴</small></div><div class="sc-grid g5">${nmn.map(sellCard).join('')}</div></section>
  <section class="sc-block" id="sc-dr"><div class="sc-lhead"><span class="dot d-r"></span><b>DAILY RELIEF</b><small>진정 · 보습 · 피부 밸런스 — 예민한 날을 위한 순한 루틴</small></div><div class="sc-grid g4">${dr.map(sellCard).join('')}</div></section>
  <section class="sc-block" id="sc-sets"><div class="section-head"><span class="overline">ROUTINE SETS</span><h2>피부 고민별 기초세트</h2><p>고객의 고민을 한 가지 묻고, 세트로 제안하세요. 단품보다 루틴으로 권할 때 설명이 쉬워지고 재구매로 이어집니다.</p></div><div class="ss-grid">${SETS.map(sellSet).join('')}</div></section>
- <p class="sc-fine">시험 결과는 해당 제품·시험 조건에 한하며 개인차가 있습니다. 시험 기관·대상·기간은 제품·근거 탭의 각 제품 상세에서 확인할 수 있습니다. 권장 소비자가는 공식몰 판매가 기준입니다.</p>${window.closingCta?closingCta():''}`}
+ <p class="sc-fine">시험 결과는 해당 제품·시험 조건에 한하며 개인차가 있습니다. 시험 기관·대상·기간은 제품·임상 탭의 각 제품 상세에서 확인할 수 있습니다. 권장 소비자가는 공식몰 판매가 기준입니다.</p>${window.closingCta?closingCta():''}`}
 function bindSelling(){document.querySelectorAll('[data-sc]').forEach(a=>a.onclick=e=>{e.preventDefault();const t=document.getElementById('sc-'+a.dataset.sc);if(t){t.scrollIntoView({behavior:'smooth',block:'center'});t.classList.remove('flash');void t.offsetWidth;t.classList.add('flash')}});
  document.querySelectorAll('[data-sc-pdrn]').forEach(a=>a.onclick=e=>{e.preventDefault();location.hash='products'});
- document.querySelectorAll('[data-print]').forEach(a=>a.onclick=e=>{e.preventDefault();window.print()})}
+ document.querySelectorAll('[data-save]').forEach(a=>a.onclick=e=>{e.preventDefault();scSaveImages(a)})}
+
+/* 셀링카드 이미지 저장: 라인별 PNG (NMN / DAILY RELIEF / 기초세트) — PC 레이아웃 기준으로 저장 */
+function scLoadH2C(){return window.html2canvas?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+async function scSaveImages(btn){
+  if(btn.dataset.busy)return;btn.dataset.busy=1;const label=btn.textContent;btn.textContent='이미지 만드는 중…';
+  try{
+    await scLoadH2C();
+    const parts=[['sc-nmn','NMN_LINE'],['sc-dr','DAILY_RELIEF'],['sc-sets','피부고민별_기초세트']];
+    const files=[];
+    for(const [id,name] of parts){
+      const el=document.getElementById(id);if(!el)continue;
+      const cv=await html2canvas(el,{scale:2,windowWidth:1280,width:Math.max(el.scrollWidth,1100),backgroundColor:'#f5f6f7',useCORS:true,
+        onclone:d=>{const c=d.getElementById(id);c.style.width='1100px';c.style.padding='28px';c.style.boxSizing='content-box'}});
+      const blob=await new Promise(r=>cv.toBlob(r,'image/png'));
+      files.push(new File([blob],'시오레_셀링카드_'+name+'.png',{type:'image/png'}));
+    }
+    if(navigator.canShare&&navigator.canShare({files})&&/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)){
+      await navigator.share({files,title:'시오레 셀링카드'});
+    }else{
+      for(const f of files){const u=URL.createObjectURL(f);const l=document.createElement('a');l.href=u;l.download=f.name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);await new Promise(r=>setTimeout(r,350))}
+    }
+    btn.textContent='저장 완료 ✓';setTimeout(()=>btn.textContent=label,2200);
+  }catch(err){console.warn(err);btn.textContent=label;if(err&&err.name!=='AbortError')alert('이미지 저장 중 문제가 생겼어요. 잠시 후 다시 눌러 주세요.')}
+  finally{delete btn.dataset.busy}
+}
