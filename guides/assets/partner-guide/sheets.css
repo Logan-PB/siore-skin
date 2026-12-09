@@ -1,0 +1,26 @@
+/* 제품소개 상세보기 버튼 + 소개자료 팝업 */
+.sc-detail{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:8px 16px;border:1.5px solid #2b211d;border-radius:10px;background:#fff;color:#2b211d;font:700 12.5px Pretendard,sans-serif;cursor:pointer;box-shadow:0 6px 14px -10px rgba(30,20,15,.55);transition:background .15s,color .15s}
+.sc-detail i{font-style:normal}
+.sc-detail:hover{background:#2b211d;color:#fff}
+nav.sp-jump a[data-sheet]{background:#2b211d!important;border-color:#2b211d!important;color:#fff!important}
+nav.sp-jump a[data-sheet]::after{content:"⧉"!important;display:inline!important;opacity:.9}
+#sheet-dlg{width:min(1180px,96vw);max-width:none;max-height:94vh;padding:0;border:0;border-radius:20px;background:#fff;overflow:hidden;color:#2b211d}
+#sheet-dlg::backdrop{background:rgba(20,17,16,.72)}
+.shd-head{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid #eceef0}
+.shd-title{font-size:16px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shd-count{font-size:12px;font-weight:700;color:#8a817d}
+.shd-x{width:36px;height:36px;border:0;border-radius:50%;background:#f1f2f4;font-size:22px;line-height:1;cursor:pointer}
+.shd-stage{position:relative}
+.shd-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.shd-track::-webkit-scrollbar{display:none}
+.shd-slide{flex:0 0 100%;margin:0;scroll-snap-align:center;display:grid;place-items:center;background:#fff}
+.shd-slide img{display:block;width:100%;max-height:calc(94vh - 120px);object-fit:contain}
+.shd-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:48px;height:48px;border-radius:50%;border:0;background:rgba(20,17,16,.78);color:#fff;font-size:30px;line-height:1;cursor:pointer;box-shadow:0 8px 20px -10px rgba(0,0,0,.6)}
+.shd-nav.prev{left:12px}.shd-nav.next{right:12px}
+.shd-nav:disabled{opacity:.2;cursor:default}
+.shd-dots{display:flex;justify-content:center;gap:6px;padding:12px 10px 14px}
+.shd-dots button{width:8px;height:8px;padding:0;border:0;border-radius:99px;background:#d6d8dc;cursor:pointer;transition:width .2s,background .2s}
+.shd-dots button.on{width:22px;background:#d0642a}
+@media(max-width:650px){#sheet-dlg{width:100vw;border-radius:16px}.shd-nav{width:38px;height:38px;font-size:24px}.shd-nav.prev{left:6px}.shd-nav.next{right:6px}.shd-head{padding:10px 12px}.shd-title{font-size:14px}}
+.sc-top .sc-detail{display:flex;width:max-content;margin:12px auto 0}
+@media(max-width:650px){.shd-nav{background:rgba(20,17,16,.45)}}

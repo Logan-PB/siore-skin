@@ -32,7 +32,7 @@ const won=n=>n.toLocaleString('ko-KR')+'원';
 const PBYID=id=>PRODUCTS.find(p=>p.id===id);
 function scBadges(id){const c=(window.SIORE_CERTS||{})[id]||[];const b=[];if(SELL[id]&&SELL[id].hero)b.push('<span class="scb hero">★ 대표 제품</span>');if(c.includes('noncomedo'))b.push('<span class="scb nc">여드름성 피부 사용 적합</span>');if(c.includes('irritation'))b.push('<span class="scb ir">자극지수 0.00</span>');return b.join('')}
 function sellCard(id){const p=PBYID(id),s=SELL[id];if(!p||!s)return'';const st=(p.stats||[])[s.proof]||{};const pp=PBYID(s.pair[0]);
- return `<article class="sc${s.hero?' is-hero':''}" id="sc-${id}"><div class="sc-top"><div class="sc-badges">${scBadges(id)}</div><img src="${p.picture}" alt="${p.short}" loading="lazy"><span class="sc-line">${p.line} · ${p.size}</span><b class="sc-name">${p.short}</b><span class="sc-rrp">권장 소비자가 <strong>${won(p.price)}</strong></span></div>
+ return `<article class="sc${s.hero?' is-hero':''}" id="sc-${id}"><div class="sc-top"><div class="sc-badges">${scBadges(id)}</div><img src="${p.picture}" alt="${p.short}" loading="lazy"><span class="sc-line">${p.line} · ${p.size}</span><b class="sc-name">${p.short}</b><span class="sc-rrp">권장 소비자가 <strong>${won(p.price)}</strong></span><button type="button" class="sc-detail" data-sheet="${id}">상세보기 <i>→</i></button></div>
  <div class="sc-band"><b>${s.band[0]}</b><small>${s.band[1]}</small></div>
  <div class="sc-who"><em>이런 고객에게</em><b>${s.who[0]}</b><small>${s.who[1]}</small></div>
  <div class="sc-proof"><strong>${st.value||''}</strong><span>${st.label||''}</span><small>${st.condition||''}</small></div>
@@ -45,36 +45,39 @@ function sellSet(set,i){const items=set.ids.map(PBYID);const total=items.reduce(
  <div class="ss-total"><span>권장 소비자가 합계</span><strong>${won(total)}</strong></div>
  <p class="ss-add">＋ 이너뷰티를 함께 찾는 고객에게는 <a href="#" data-sc-pdrn>마시는 PDRN 200</a></p></article>`}
 function selling(){const nmn=[0,1,2,3,4],dr=[5,6,7,8];
- return `<section class="sc-hero"><span class="overline">SELLING CARD</span><h1>피부 고민에서 제품까지,<br><em>한 장으로 설명합니다.</em></h1><p>제품마다 핵심 성분, 어울리는 고객, 대표 시험 결과, 권하는 말까지 정리했습니다. 매대 옆에 두고 상담에 바로 쓰세요.</p><nav class="sp-jump"><a href="#" data-jump="sc-nmn">NMN LINE</a><a href="#" data-jump="sc-dr">DAILY RELIEF</a><a href="#" data-jump="sc-sets">고민별 기초세트</a><a href="#" class="sc-print" data-save>이미지 저장</a></nav></section>
+ return `<section class="sc-hero"><span class="overline">PRODUCT GUIDE</span><h1>피부 고민에서 제품까지,<br><em>한눈에 소개합니다.</em></h1><p>제품마다 핵심 성분, 어울리는 고객, 대표 임상 결과, 권하는 말까지 요약했습니다. <b>상세보기</b>를 누르면 제품별 소개 자료를 넘겨 볼 수 있어요.</p><nav class="sp-jump"><a href="#" data-jump="sc-nmn">NMN LINE</a><a href="#" data-jump="sc-dr">DAILY RELIEF</a><a href="#" data-jump="sc-sets">고민별 기초세트</a><a href="#" class="sc-print" data-sheet="all">소개자료 보기</a></nav></section>
  <section class="sc-block" id="sc-nmn"><div class="sc-lhead"><span class="dot d-n"></span><b>NMN LINE</b><small>탄력 · 광채 · 보습 — 피부 에너지를 채우는 NMN 루틴</small></div><div class="sc-grid g5">${nmn.map(sellCard).join('')}</div></section>
  <section class="sc-block" id="sc-dr"><div class="sc-lhead"><span class="dot d-r"></span><b>DAILY RELIEF</b><small>진정 · 보습 · 피부 밸런스 — 예민한 날을 위한 순한 루틴</small></div><div class="sc-grid g4">${dr.map(sellCard).join('')}</div></section>
  <section class="sc-block" id="sc-sets"><div class="section-head"><span class="overline">ROUTINE SETS</span><h2>피부 고민별 기초세트</h2><p>고객의 고민을 한 가지 묻고, 세트로 제안하세요. 단품보다 루틴으로 권할 때 설명이 쉬워지고 재구매로 이어집니다.</p></div><div class="ss-grid">${SETS.map(sellSet).join('')}</div></section>
  <p class="sc-fine">시험 결과는 해당 제품·시험 조건에 한하며 개인차가 있습니다. 시험 기관·대상·기간은 제품·임상 탭의 각 제품 상세에서 확인할 수 있습니다. 권장 소비자가는 공식몰 판매가 기준입니다.</p>${window.closingCta?closingCta():''}`}
 function bindSelling(){document.querySelectorAll('[data-sc]').forEach(a=>a.onclick=e=>{e.preventDefault();const t=document.getElementById('sc-'+a.dataset.sc);if(t){t.scrollIntoView({behavior:'smooth',block:'center'});t.classList.remove('flash');void t.offsetWidth;t.classList.add('flash')}});
  document.querySelectorAll('[data-sc-pdrn]').forEach(a=>a.onclick=e=>{e.preventDefault();location.hash='products'});
- document.querySelectorAll('[data-save]').forEach(a=>a.onclick=e=>{e.preventDefault();scSaveImages(a)})}
+ document.querySelectorAll('[data-sheet]').forEach(a=>a.onclick=e=>{e.preventDefault();e.stopPropagation();scOpenSheets(a.dataset.sheet)})}
 
-/* 셀링카드 이미지 저장: 라인별 PNG (NMN / DAILY RELIEF / 기초세트) — PC 레이아웃 기준으로 저장 */
-function scLoadH2C(){return window.html2canvas?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
-async function scSaveImages(btn){
-  if(btn.dataset.busy)return;btn.dataset.busy=1;const label=btn.textContent;btn.textContent='이미지 만드는 중…';
-  try{
-    await scLoadH2C();
-    const parts=[['sc-nmn','NMN_LINE'],['sc-dr','DAILY_RELIEF'],['sc-sets','피부고민별_기초세트']];
-    const files=[];
-    for(const [id,name] of parts){
-      const el=document.getElementById(id);if(!el)continue;
-      const cv=await html2canvas(el,{scale:2,windowWidth:1280,width:Math.max(el.scrollWidth,1100),backgroundColor:'#f5f6f7',useCORS:true,
-        onclone:d=>{const c=d.getElementById(id);c.style.width='1100px';c.style.padding='28px';c.style.boxSizing='content-box'}});
-      const blob=await new Promise(r=>cv.toBlob(r,'image/png'));
-      files.push(new File([blob],'시오레_셀링카드_'+name+'.png',{type:'image/png'}));
-    }
-    if(navigator.canShare&&navigator.canShare({files})&&/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)){
-      await navigator.share({files,title:'시오레 셀링카드'});
-    }else{
-      for(const f of files){const u=URL.createObjectURL(f);const l=document.createElement('a');l.href=u;l.download=f.name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);await new Promise(r=>setTimeout(r,350))}
-    }
-    btn.textContent='저장 완료 ✓';setTimeout(()=>btn.textContent=label,2200);
-  }catch(err){console.warn(err);btn.textContent=label;if(err&&err.name!=='AbortError')alert('이미지 저장 중 문제가 생겼어요. 잠시 후 다시 눌러 주세요.')}
-  finally{delete btn.dataset.busy}
+/* 제품소개 상세보기: 제품별 소개 자료 팝업 (좌우 화살표 · 스와이프 · 키보드) */
+const SC_SHEETS=[['00-nmn-overview','NMN LINE 한눈에 보기'],['01-nmn-cleansing','NMN 하이드로 캡슐 클렌징 밀크'],['02-nmn-toner','NMN 프레쉬 버블 토너'],['03-nmn-serum','NMN 인텐시브 세럼'],['04-nmn-soothing','NMN 하이드레이팅 수딩 크림'],['05-nmn-rich','NMN 딥 글로우 리치 크림'],['06-dr-overview','DAILY RELIEF 한눈에 보기'],['07-dr-toner','데일리 릴리프 에센스 토너'],['08-dr-ampoule','데일리 릴리프 리페어 앰플'],['09-dr-gel','데일리 릴리프 카밍 수딩 젤'],['10-dr-cream','데일리 릴리프 컴포트 크림']];
+const SC_SHEET_OF={0:1,1:2,2:3,3:4,4:5,5:7,6:8,7:9,8:10};
+function scOpenSheets(key){
+  let d=document.getElementById('sheet-dlg');
+  if(!d){
+    d=document.createElement('dialog');d.id='sheet-dlg';d.setAttribute('aria-label','제품 소개 자료');
+    d.innerHTML=`<div class="shd-head"><b class="shd-title"></b><span class="shd-count"></span><button type="button" class="shd-x" aria-label="닫기">×</button></div>
+    <div class="shd-stage"><button type="button" class="shd-nav prev" aria-label="이전 제품">‹</button><div class="shd-track">${SC_SHEETS.map(([f,t])=>`<figure class="shd-slide"><img src="assets/partner-guide/assets/sheets/${f}.jpg" alt="${t} 소개 자료" loading="lazy"></figure>`).join('')}</div><button type="button" class="shd-nav next" aria-label="다음 제품">›</button></div>
+    <div class="shd-dots">${SC_SHEETS.map(([f,t],i)=>`<button type="button" data-i="${i}" aria-label="${t}"></button>`).join('')}</div>`;
+    document.body.appendChild(d);
+    const tr=d.querySelector('.shd-track');
+    const cur=()=>Math.round(tr.scrollLeft/tr.clientWidth);
+    const go=i=>{i=Math.max(0,Math.min(SC_SHEETS.length-1,i));tr.scrollTo({left:i*tr.clientWidth,behavior:'smooth'})};
+    const upd=()=>{const i=cur();d.querySelector('.shd-title').textContent=SC_SHEETS[i][1];d.querySelector('.shd-count').textContent=`${i+1} / ${SC_SHEETS.length}`;d.querySelectorAll('.shd-dots button').forEach((b,k)=>b.classList.toggle('on',k===i));d.querySelector('.prev').disabled=i===0;d.querySelector('.next').disabled=i===SC_SHEETS.length-1};
+    let t;tr.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(upd,60)});
+    d.querySelector('.prev').onclick=()=>go(cur()-1);d.querySelector('.next').onclick=()=>go(cur()+1);
+    d.querySelectorAll('.shd-dots button').forEach(b=>b.onclick=()=>go(+b.dataset.i));
+    d.querySelector('.shd-x').onclick=()=>d.close();
+    d.addEventListener('click',e=>{if(e.target===d)d.close()});
+    d.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur()+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur()-1)}});
+    d.addEventListener('close',()=>document.documentElement.style.overflow='');
+    d._go=i=>{tr.scrollLeft=i*tr.clientWidth;upd()};
+  }
+  const idx=key==='all'?0:(SC_SHEET_OF[key]??0);
+  d.showModal();document.documentElement.style.overflow='hidden';requestAnimationFrame(()=>d._go(idx));
 }
