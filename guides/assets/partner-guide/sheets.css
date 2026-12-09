@@ -24,3 +24,12 @@ nav.sp-jump a[data-sheet]::after{content:"⧉"!important;display:inline!importan
 @media(max-width:650px){#sheet-dlg{width:100vw;border-radius:16px}.shd-nav{width:38px;height:38px;font-size:24px}.shd-nav.prev{left:6px}.shd-nav.next{right:6px}.shd-head{padding:10px 12px}.shd-title{font-size:14px}}
 .sc-top .sc-detail{display:flex;width:max-content;margin:12px auto 0}
 @media(max-width:650px){.shd-nav{background:rgba(20,17,16,.45)}}
+.sc-btns{display:flex;gap:6px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.sc-top .sc-btns .sc-detail{margin:0;width:auto;display:inline-flex}
+.sc-detail.sc-clin{background:#2b211d;color:#fff}
+.sc-detail.sc-clin:hover{background:#d0642a;border-color:#d0642a}
+.sc-lhead{flex-wrap:wrap}
+.sc-all{margin-left:auto;font-size:13px;font-weight:800;color:#2b211d!important;border:1.5px solid #2b211d;border-radius:10px;padding:7px 12px;text-decoration:none;background:#fff}
+.sc-all:hover{background:#2b211d;color:#fff!important}
+@media(max-width:650px){.sc-btns .sc-detail{padding:7px 9px;font-size:11.5px}.sc-all{margin-left:0;font-size:12px}}
+.sc-btns{flex-wrap:nowrap}.sc-btns .sc-detail{padding:7px 10px;font-size:12px;gap:4px;white-space:nowrap}

@@ -46,7 +46,7 @@ return `<div class="op">
 <p class="op-sub">대표약사 고상온 · 임별 · (주)파마브로스</p></div></section>
 
 <section id="op-product" class="op-sec op-wrap">
-<div class="op-head"><p class="op-eye">02 · PRODUCT</p><a class="op-link" href="#selling">제품별 셀링카드 · 기초세트 →</a></div>
+<div class="op-head"><p class="op-eye">02 · PRODUCT</p><a class="op-link" href="#products">제품 · 피부 고민별 기초세트 →</a></div>
 <h2 class="op-line"><span class="o">⁺NMN Anti-Aging</span> Solution</h2><p class="op-p">고순도 NMN과 검증된 유효 성분으로 피부 에너지와 탄력을 케어하는 안티에이징 솔루션. 제품을 누르면 상세 페이지가 열립니다.</p>
 <div class="op-grid g5">${nmn}</div>
 <h2 class="op-line"><span class="b">⁺Daily Relief</span> Solution</h2><p class="op-p">민감해진 피부를 진정시키고 수분과 장벽을 케어하는 데일리 피부 회복 솔루션.</p>
