@@ -38,7 +38,10 @@ button[disabled]{opacity:.6}
 <section id="s-main"><div style="width: 390px; min-height: 1865px; background: #FFFFFF; color: #1F1013; font-family: Pretendard, 'Apple SD Gothic Neo', sans-serif; word-break: keep-all">
 <div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; color: #1F1013; font-family: Pretendard, 'Apple SD Gothic Neo', sans-serif; word-break: keep-all; background-color: #FFD3BF; background-image: linear-gradient(rgba(255,255,255,0.42) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.42) 1px, transparent 1px), radial-gradient(circle at 82% 42%, #FFA885 0%, #FFC4AB 38%, #FFEADF 88%); background-size: 39px 39px, 39px 39px, 100% 100%">
   <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 128px; background: #FF6A42"></div>
-  <img src="bottle3d.webp" alt="세럼병을 층층이 분해해 속을 보여주는 모습" style="position: absolute; right: 10px; top: 266px; width: 186px; height: 446px; filter: drop-shadow(0 16px 18px rgba(140,50,20,0.28))">
+  <img id="moimg" src="bottle3d.webp" alt="세럼병을 층층이 분해해 속을 보여주는 모습" style="visibility: hidden; position: absolute; right: 10px; top: 266px; width: 186px; height: 446px; filter: drop-shadow(0 16px 18px rgba(140,50,20,0.28))"><noscript><style>#moimg,#mocol{visibility:visible!important;opacity:1!important}</style></noscript>
+  <canvas id="mo" role="img" aria-label="NMN, PDRN 같은 화장품 성분 톱니가 맞물려 세럼병이 되고, 다시 층층이 해부되는 장면" style="position: absolute; left: 0; top: 250px; width: 390px; height: 470px"></canvas>
+  <div id="mostrip" style="position: absolute; left: 24px; right: 24px; top: 674px; display: flex; justify-content: center; opacity: 0; pointer-events: none"><div style="padding: 6px 16px; border-radius: 18px; background: #C2340F; color: #fff; font-size: 16px; font-weight: 800; letter-spacing: -0.02em">첫 강의 1월 14일(목) 저녁 7시</div></div>
+  <button id="moagain" type="button" hidden aria-label="해부 장면 다시 보기" style="position: absolute; right: 10px; top: 262px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(255,255,255,.8); color: #8F2508; cursor: pointer; padding: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:auto"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 3v5h-5"/></svg></button>
   <div style="position: absolute; left: 24px; right: 24px; top: 22px; display: flex; justify-content: space-between; align-items: center">
     <img src="logo-dark.png" alt="PharmaBros" style="height: 36px">
     <div style="padding: 8px 14px; border-radius: 20px; background: #C2340F; color: #FFFFFF; font-size: 14px; font-weight: 600">약사님 전용</div>
@@ -46,7 +49,7 @@ button[disabled]{opacity:.6}
   <div style="position: absolute; left: 24px; top: 82px; padding: 9px 15px; border-radius: 18px 18px 18px 4px; background: #FFFFFF; font-size: 15px; font-weight: 600">“약사님, 이거 진짜 효과 있어요?”</div>
   <h1 style="position: absolute; left: 22px; top: 134px; margin: 0; font-size: 46px; line-height: 1.16; font-weight: 800; letter-spacing: -0.06em; white-space: nowrap">약사의 경쟁력은<br>설명의 깊이입니다</h1>
 
-  <div style="position: absolute; left: 24px; top: 272px; width: 178px; display: flex; flex-direction: column">
+  <div id="mocol" style="visibility: hidden; position: absolute; left: 24px; top: 272px; width: 178px; display: flex; flex-direction: column">
     <div style="font-size: 27px; line-height: 1.2; font-weight: 800; letter-spacing: -0.05em; color: #C2340F">K-뷰티 해부하기</div>
     <div style="margin-top: 8px; font-size: 15px; line-height: 1.5; font-weight: 600">성분표를 읽는 약사에서,<br>판단하는 약사로</div>
     <div style="display: flex; align-items: center; gap: 10px; margin-top: 12px">
@@ -229,4 +232,5 @@ f.addEventListener('submit',async e=>{
 });
 hi();route();
 }
-</script></body></html>
+</script><script src="mo/mo.js?v=3"></script>
+</body></html>
