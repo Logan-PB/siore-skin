@@ -98,9 +98,11 @@ if(still){giveup();return}
 size();let dead=false;const lim=setTimeout(()=>{dead=true;giveup()},4000);
 Promise.all([...names.map(load),document.fonts?document.fonts.load("800 16px Pretendard",'가'):0]).then(()=>{clearTimeout(lim);if(dead)return;
  window.moDraw=draw;window.moSet=v=>{for(const k in E)delete E[k];Object.assign(E,V[v])};window.moPlay=v=>{moSet(v);play()};window.moStop=()=>{on=false};
- let done=false;try{done=sessionStorage.getItem('mo')==='1';sessionStorage.setItem('mo','1')}catch(e){}
- play();if(done&&!/[?&]mo=1/.test(location.search))t0=now()-E.end;
+ /* 들어올 때마다 자동 재생. 화면이 실제로 보이는 순간 시작 */
+ let began=false;const begin=()=>{if(!began&&seen&&!document.hidden){began=true;play()}else kick()};seen=false;
  cv.addEventListener('click',end);again.addEventListener('click',play);
- new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen)kick()}).observe(cv);document.addEventListener('visibilitychange',kick);
+ new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;if(seen)begin()}).observe(cv);
+ document.addEventListener('visibilitychange',begin);
+ addEventListener('pageshow',e=>{if(e.persisted&&seen)play()});
 }).catch(e=>{console.warn('mo',e&&(e.type?e.target.src:e));clearTimeout(lim);giveup()});
 })();
