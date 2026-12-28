@@ -23,6 +23,10 @@ button,input,textarea{font-family:inherit}
 .opt.wide>span{display:block;padding:12px 16px;line-height:1.45}
 .opt input:checked+span{border-color:#C2401F;background:#FFEDE6;box-shadow:inset 0 0 0 1px #C2401F}
 .opt input:focus-visible+span{outline:3px solid #1F1013;outline-offset:2px}
+.opt.ck>span{display:block;position:relative;padding:11px 14px 11px 52px;line-height:1.4}.opt.ck b{font-weight:600}.opt.ck.all b{font-weight:800;font-size:17px}
+.opt.ck>span::before{content:"";position:absolute;left:16px;top:50%;width:22px;height:22px;margin-top:-13px;border:2px solid #A8989A;border-radius:5px;background:#fff}
+.opt.ck input:checked+span::before{background:#B3371A;border-color:#B3371A}
+.opt.ck input:checked+span::after{content:"";position:absolute;left:24px;top:50%;width:6px;height:12px;margin-top:-10px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg)}
 .hi{padding:13px 16px;border-radius:6px;background:#FFEDE6;font-size:15px;line-height:1.5}
 #err{margin:22px 0 -10px;color:#B3261E;font-weight:600}
 
@@ -135,6 +139,17 @@ button[disabled]{opacity:.6}
     </div>
 
     <div style="display: flex; flex-direction: column; gap: 9px">
+      <div style="font-size: 16px; font-weight: 600">참여 회차</div>
+      <div style="font-size: 15px; line-height: 1.5; color: #5C4A4D"><span style="font-weight: 800; color: #1F1013">4회 전 과정이 기본입니다.</span> 인원 확인을 위해 참여하실 회차를 모두 골라주세요.</div>
+      <div style="padding: 11px 16px; border-radius: 6px; background: #FFEDE6; font-size: 15px; line-height: 1.55">거래 약국 <span style="font-weight: 800; color: #B3371A">4회 모두 무료</span><br>비거래 약국 <span style="font-weight: 800">4회 전 과정 기준 70,000원</span></div>
+      <label class="opt ck all"><input type="checkbox" id="sAll"><span><b>전체 참여 (1~4회차)</b><br><span style="font-size: 14px; font-weight: 400; color: #5C4A4D">한 번에 4회 모두 신청합니다</span></span></label>
+      <label class="opt ck"><input type="checkbox" name="ses" id="s1" value="1회차 1월 14일(목) 저녁 7시 - 기능성 성분 심화"><span><b>1회차 1월 14일(목) 저녁 7시</b><br><span style="font-size: 14px; font-weight: 400; color: #5C4A4D">기능성 성분 심화</span></span></label>
+      <label class="opt ck"><input type="checkbox" name="ses" id="s2" value="2회차 1월 28일(목) 저녁 7시 - 제형 심화"><span><b>2회차 1월 28일(목) 저녁 7시</b><br><span style="font-size: 14px; font-weight: 400; color: #5C4A4D">제형 심화</span></span></label>
+      <label class="opt ck"><input type="checkbox" name="ses" id="s3" value="3회차 2월 18일(목) 저녁 7시 - 피부 고민별 솔루션"><span><b>3회차 2월 18일(목) 저녁 7시</b><br><span style="font-size: 14px; font-weight: 400; color: #5C4A4D">피부 고민별 솔루션</span></span></label>
+      <label class="opt ck"><input type="checkbox" name="ses" id="s4" value="4회차 2월 25일(목) 저녁 7시 - 피부 시술과 애프터 케어"><span><b>4회차 2월 25일(목) 저녁 7시</b><br><span style="font-size: 14px; font-weight: 400; color: #5C4A4D">피부 시술과 애프터 케어</span></span></label>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 9px">
       <div style="font-size: 16px; font-weight: 600">참여 방식</div>
       <div style="font-size: 15px; line-height: 1.5; color: #5C4A4D"><span style="font-weight: 800; color: #1F1013">현장 참여는 선택입니다.</span> 편하신 방식을 골라주세요.</div>
       <label class="opt wide"><input type="radio" name="way" id="wayS" value="오프라인 (파마브로스 역삼 본사, 선착순 30명)"><span>현장 참여, 선착순 30명<br><span style="font-size: 14px; font-weight: 400; color: #5C4A4D">파마브로스 역삼 본사<br><span style="font-weight: 600; color: #B3371A">주차장이 매우 협소해 대중교통을 권해드립니다</span></span></span></label>
@@ -182,7 +197,7 @@ button[disabled]{opacity:.6}
 {
 // 구글폼 접수 연결. 폼의 질문이나 선택지 글자를 바꾸면 아래 값도 함께 바꿔야 접수됩니다.
 window.SEMINAR_FORM='https://docs.google.com/forms/d/e/1FAIpQLSc0wRlotgi9i8Wpev3Ua4SUPGbUzjmQyJC7J26hEGHjOL4IJQ/formResponse';
-const E={deal:994534593,ph:1256394751,role:436075508,nm:92604473,tel:1386572354,em:1682218497,way:1623601455,q:570094431,ok:2144125061};
+const E={deal:994534593,ph:1256394751,role:436075508,nm:92604473,tel:1386572354,em:1682218497,way:1623601455,q:570094431,ok:2144125061,ses:1435142775};
 const $=i=>document.getElementById(i),f=$('s-apply'),S=['main','apply','done'];
 const fit=()=>{$('page').style.zoom=innerWidth<600?innerWidth/390:Math.max(.85,Math.min(1.1,innerHeight/850))};fit();addEventListener('resize',fit);
 let sent=false;
@@ -194,14 +209,18 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-go],[data-
 const val=n=>(f.querySelector(`input[name=${n}]:checked`)||{}).value,g=i=>$(i).value.trim();
 const hi=()=>{const d=val('deal');$('hiYes').hidden=d!=='거래 중입니다';$('hiNo').hidden=d!=='아직 아닙니다'};
 f.addEventListener('change',()=>{hi();$('err').hidden=true});
+const ses=[1,2,3,4].map(i=>$('s'+i));
+$('sAll').addEventListener('change',e=>{for(const x of ses)x.checked=e.target.checked});
+for(const x of ses)x.addEventListener('change',()=>{$('sAll').checked=ses.every(y=>y.checked)});
 $('tel').addEventListener('input',e=>{const d=e.target.value.replace(/\D/g,'').slice(0,11);if(d!==e.target.value)e.target.value=d});
 f.addEventListener('submit',async e=>{
  e.preventDefault();const b=f.querySelector('button[type=submit]');if(b.disabled)return;
- const bad=[[val('deal'),'시오레 거래 여부를 골라주세요.','dealYes'],[g('ph'),'약국명을 적어주세요.','ph'],[val('role'),'직책을 골라주세요.','roleA'],[g('nm'),'성함을 적어주세요.','nm'],[/^01\d{8,9}$/.test(g('tel')),'휴대폰 번호를 - 없이 숫자만 적어주세요.','tel'],[/^\S+@\S+\.\S+$/.test(g('em')),'이메일 주소를 확인해 주세요.','em'],[val('way'),'참여 방식을 골라주세요.','wayS'],[$('ok').checked,'개인정보 수집 및 이용에 동의해 주세요.','ok']].find(x=>!x[0]);
+ const bad=[[val('deal'),'시오레 거래 여부를 골라주세요.','dealYes'],[g('ph'),'약국명을 적어주세요.','ph'],[val('role'),'직책을 골라주세요.','roleA'],[g('nm'),'성함을 적어주세요.','nm'],[/^01\d{8,9}$/.test(g('tel')),'휴대폰 번호를 - 없이 숫자만 적어주세요.','tel'],[/^\S+@\S+\.\S+$/.test(g('em')),'이메일 주소를 확인해 주세요.','em'],[ses.some(x=>x.checked),'참여 회차를 골라주세요.','sAll'],[val('way'),'참여 방식을 골라주세요.','wayS'],[$('ok').checked,'개인정보 수집 및 이용에 동의해 주세요.','ok']].find(x=>!x[0]);
  $('err').hidden=!bad;$('net').hidden=true;
  if(bad){$('err').textContent=bad[1];$(bad[2]).focus({preventScroll:true});$(bad[2]).scrollIntoView({block:'center'});return}
  const v={deal:val('deal'),ph:g('ph'),role:val('role'),nm:g('nm'),tel:g('tel'),em:g('em'),way:val('way'),q:g('q'),ok:'동의합니다'},d=new URLSearchParams();
  for(const k in E)if(v[k])d.append('entry.'+E[k],v[k]);
+ if($('sAll').checked)d.append('entry.'+E.ses,'전체 참여 (1~4회차)');else for(const x of ses)if(x.checked)d.append('entry.'+E.ses,x.value);
  b.disabled=true;b.textContent='보내는 중입니다';
  try{await fetch(window.SEMINAR_FORM,{method:'POST',mode:'no-cors',body:d});sent=true;f.reset();hi();go('done')}
  catch(x){$('net').hidden=false;$('net').scrollIntoView({block:'center'})}
