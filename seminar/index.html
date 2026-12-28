@@ -123,8 +123,8 @@ button[disabled]{opacity:.6}
 
     <div style="display: flex; flex-direction: column; gap: 9px">
       <label for="tel" style="font-size: 16px; font-weight: 600">휴대폰 번호</label>
-      <div style="font-size: 15px; line-height: 1.5; color: #5C4A4D">결제 및 참여 안내 문자를 받을 번호</div>
-      <input id="tel" type="tel" placeholder="010-1234-5678" style="height: 50px; box-sizing: border-box; width: 100%; padding: 0 14px; border: 1px solid #A8989A; border-radius: 6px; font-size: 17px; color: #1F1013">
+      <div style="font-size: 15px; line-height: 1.5; color: #5C4A4D">결제 및 참여 안내 문자를 받을 번호 (- 없이 숫자만)</div>
+      <input id="tel" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="01012345678" style="height: 50px; box-sizing: border-box; width: 100%; padding: 0 14px; border: 1px solid #A8989A; border-radius: 6px; font-size: 17px; color: #1F1013">
     </div>
 
     <div style="display: flex; flex-direction: column; gap: 9px">
@@ -193,10 +193,10 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-go],[data-
 const val=n=>(f.querySelector(`input[name=${n}]:checked`)||{}).value,g=i=>$(i).value.trim();
 const hi=()=>{const d=val('deal');$('hiYes').hidden=d!=='거래 중입니다';$('hiNo').hidden=d!=='아직 아닙니다'};
 f.addEventListener('change',()=>{hi();$('err').hidden=true});
-$('tel').addEventListener('blur',e=>{const d=e.target.value.replace(/\D/g,'');if(d.length===11)e.target.value=d.replace(/(\d{3})(\d{4})(\d{4})/,'$1-$2-$3')});
+$('tel').addEventListener('input',e=>{const d=e.target.value.replace(/\D/g,'').slice(0,11);if(d!==e.target.value)e.target.value=d});
 f.addEventListener('submit',async e=>{
  e.preventDefault();const b=f.querySelector('button[type=submit]');if(b.disabled)return;
- const bad=[[val('deal'),'시오레 거래 여부를 골라주세요.','dealYes'],[g('ph'),'약국명을 적어주세요.','ph'],[val('role'),'직책을 골라주세요.','roleA'],[g('nm'),'성함을 적어주세요.','nm'],[/^01\d{8,9}$/.test(g('tel').replace(/\D/g,'')),'휴대폰 번호를 확인해 주세요.','tel'],[/^\S+@\S+\.\S+$/.test(g('em')),'이메일 주소를 확인해 주세요.','em'],[val('way'),'참여 방식을 골라주세요.','wayS'],[$('ok').checked,'개인정보 수집 및 이용에 동의해 주세요.','ok']].find(x=>!x[0]);
+ const bad=[[val('deal'),'시오레 거래 여부를 골라주세요.','dealYes'],[g('ph'),'약국명을 적어주세요.','ph'],[val('role'),'직책을 골라주세요.','roleA'],[g('nm'),'성함을 적어주세요.','nm'],[/^01\d{8,9}$/.test(g('tel')),'휴대폰 번호를 - 없이 숫자만 적어주세요.','tel'],[/^\S+@\S+\.\S+$/.test(g('em')),'이메일 주소를 확인해 주세요.','em'],[val('way'),'참여 방식을 골라주세요.','wayS'],[$('ok').checked,'개인정보 수집 및 이용에 동의해 주세요.','ok']].find(x=>!x[0]);
  $('err').hidden=!bad;$('net').hidden=true;
  if(bad){$('err').textContent=bad[1];$(bad[2]).focus({preventScroll:true});$(bad[2]).scrollIntoView({block:'center'});return}
  const v={deal:val('deal'),ph:g('ph'),role:val('role'),nm:g('nm'),tel:g('tel'),em:g('em'),way:val('way'),q:g('q'),ok:'동의합니다'},d=new URLSearchParams();
