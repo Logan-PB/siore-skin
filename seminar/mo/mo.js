@@ -2,7 +2,7 @@
 (()=>{
 const $=i=>document.getElementById(i),cv=$('mo'),img=$('moimg'),col=$('mocol'),strip=$('mostrip'),again=$('moagain');
 if(!cv)return;
-const T0=250,CW=390,CH=470,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const T0=250,CW=520,CH=470,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const c=cv.getContext('2d');let D=1;
 const size=()=>{D=2;cv.width=CW*D;cv.height=CH*D};
 const base=(document.currentScript&&document.currentScript.src||'mo/mo.js').replace(/[^/]*$/,'');

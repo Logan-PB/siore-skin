@@ -49,23 +49,24 @@ button[disabled]{opacity:.6}
 .ti,#q{display:block;width:100%;height:52px;padding:0 14px;border:1.5px solid #A8989A;border-radius:8px;background:#fff;font-size:17px;color:#1F1013}#q{height:76px;padding:12px 14px;font-size:16px;line-height:1.4;resize:none}
 .tip{margin-top:9px;padding:10px 13px;border-radius:8px;background:#FFF3C4;font-size:14.5px;line-height:1.5}.mini{margin-top:14px;font-size:14px;line-height:1.45;color:#5C4A4D}
 .g4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}.g4 .opt>span{min-height:44px;font-size:15px;border-width:1px;border-color:#CFC4C2}.g4 .opt input:checked+span{text-decoration:line-through;color:#9E2B0B}
+.hs #mostrip{display:none!important}.hs #mov{transition:transform .7s cubic-bezier(.3,.8,.3,1)}.xs #mocol>div:first-child{font-size:25px!important}.xs #mocol>div:nth-child(2){margin-top:3px!important;line-height:1.38!important}.xs #mocol>div:nth-child(3){margin-top:7px!important}.xs #mocol>div:nth-child(4){margin-top:8px!important;padding:7px 13px 8px!important}.xs #mocol>div:nth-child(4)>div:last-child{margin-top:1px!important;font-size:22px!important;line-height:1.16!important}
 #sb.wait{background:#E4DAD7!important;color:#4A3C3E!important}
 </style></head><body>
 <div id="cta"><a href="#apply" data-go="apply">참여 신청하기</a></div>
 <div id="page">
 <section id="s-main"><div style="width: 390px; background: #FFFFFF; color: #1F1013; font-family: Pretendard, 'Apple SD Gothic Neo', sans-serif; word-break: keep-all">
-<div style="width: 390px; height: 760px; box-sizing: border-box; position: relative; overflow: hidden; color: #1F1013; font-family: Pretendard, 'Apple SD Gothic Neo', sans-serif; word-break: keep-all; background-color: #FFD3BF; background-image: linear-gradient(rgba(255,255,255,0.42) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.42) 1px, transparent 1px), radial-gradient(circle at 82% 42%, #FFA885 0%, #FFC4AB 38%, #FFEADF 88%); background-size: 39px 39px, 39px 39px, 100% 100%">
-  <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 44px; background: #FF6A42; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; letter-spacing: -0.02em; white-space: nowrap">약국장님, 근무 약사님 대상 (온라인 참여도 가능)</div>
-  <img id="moimg" src="bottle3d.webp" alt="세럼병을 층층이 분해해 속을 보여주는 모습" style="visibility: hidden; position: absolute; right: 10px; top: 266px; width: 186px; height: 446px; filter: drop-shadow(0 16px 18px rgba(140,50,20,0.28))"><noscript><style>#moimg,#mocol{visibility:visible!important;opacity:1!important}</style></noscript>
-  <canvas id="mo" role="img" aria-label="NMN, PDRN 같은 화장품 성분 톱니가 맞물려 세럼병이 되고, 다시 층층이 해부되는 장면" style="position: absolute; left: 0; top: 250px; width: 390px; height: 470px"></canvas>
+<div id="hero" style="width: 390px; height: 760px; box-sizing: border-box; position: relative; overflow: hidden; color: #1F1013; font-family: Pretendard, 'Apple SD Gothic Neo', sans-serif; word-break: keep-all; background-color: #FFD3BF; background-image: linear-gradient(rgba(255,255,255,0.42) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.42) 1px, transparent 1px), radial-gradient(circle at 82% 42%, #FFA885 0%, #FFC4AB 38%, #FFEADF 88%); background-size: 39px 39px, 39px 39px, 100% 100%">
+  <div id="hBand" style="position: absolute; left: 0; right: 0; bottom: 0; height: 44px; background: #FF6A42; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; letter-spacing: -0.02em; white-space: nowrap">약국장님, 근무 약사님 대상 (온라인 참여도 가능)</div>
+  <div id="mov" style="position:absolute;left:0;top:0;width:390px;height:760px;transform-origin:100% 0;pointer-events:none"><img id="moimg" src="bottle3d.webp" alt="세럼병을 층층이 분해해 속을 보여주는 모습" style="visibility: hidden; position: absolute; right: 10px; top: 266px; width: 186px; height: 446px; filter: drop-shadow(0 16px 18px rgba(140,50,20,0.28))"><noscript><style>#moimg,#mocol{visibility:visible!important;opacity:1!important}</style></noscript>
+  <canvas id="mo" role="img" aria-label="NMN, PDRN 같은 화장품 성분 톱니가 맞물려 세럼병이 되고, 다시 층층이 해부되는 장면" style="position: absolute; left: 0; top: 250px; width: 520px; height: 470px"></canvas></div>
   <div id="mostrip" style="position: absolute; left: 24px; right: 24px; top: 674px; display: flex; justify-content: center; opacity: 0; pointer-events: none"><div style="padding: 6px 16px; border-radius: 18px; background: #C2340F; color: #fff; font-size: 16px; font-weight: 800; letter-spacing: -0.02em">첫 강의 1월 14일(목) 저녁 7시</div></div>
   <button id="moagain" type="button" hidden aria-label="해부 장면 다시 보기" style="position: absolute; right: 10px; top: 262px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(255,255,255,.8); color: #8F2508; cursor: pointer; padding: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:auto"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 3v5h-5"/></svg></button>
-  <div style="position: absolute; left: 24px; right: 24px; top: 22px; display: flex; justify-content: space-between; align-items: center">
+  <div id="hHead" style="position: absolute; left: 24px; right: 24px; top: 22px; display: flex; justify-content: space-between; align-items: center">
     <img src="logo-dark.png" alt="PharmaBros" style="height: 36px">
     <div style="padding: 8px 14px; border-radius: 20px; background: #C2340F; color: #FFFFFF; font-size: 14px; font-weight: 600">약사님 전용</div>
   </div>
-  <div style="position: absolute; left: 24px; top: 82px; padding: 9px 15px; border-radius: 18px 18px 18px 4px; background: #FFFFFF; font-size: 15px; font-weight: 600">“약사님, 이거 진짜 효과 있어요?”</div>
-  <h1 style="position: absolute; left: 22px; top: 134px; margin: 0; font-size: 46px; line-height: 1.16; font-weight: 800; letter-spacing: -0.06em; white-space: nowrap">약사의 경쟁력은<br>설명의 깊이입니다</h1>
+  <div id="hBub" style="position: absolute; left: 24px; top: 82px; padding: 9px 15px; border-radius: 18px 18px 18px 4px; background: #FFFFFF; font-size: 15px; font-weight: 600">“약사님, 이거 진짜 효과 있어요?”</div>
+  <h1 id="hH1" style="position: absolute; left: 22px; top: 134px; margin: 0; font-size: 46px; line-height: 1.16; font-weight: 800; letter-spacing: -0.06em; white-space: nowrap">약사의 경쟁력은<br>설명의 깊이입니다</h1>
 
   <div id="mocol" style="visibility: hidden; position: absolute; left: 24px; top: 272px; width: 178px; display: flex; flex-direction: column">
     <div style="font-size: 27px; line-height: 1.2; font-weight: 800; letter-spacing: -0.05em; color: #C2340F">K-뷰티 해부하기</div>
@@ -75,11 +76,12 @@ button[disabled]{opacity:.6}
       <div style="font-size: 13px; line-height: 1.4"><span style="font-size: 17px; font-weight: 800">이정화 약사</span><br>약학박사<br><a href="#bio" data-bio style="color: #1F1013; font-weight: 600">약력 보기</a></div>
     </div>
     <div style="margin-top: 14px; padding: 10px 14px 11px; border-radius: 10px; background: #C2340F; color: #FFFFFF; box-shadow: 0 8px 18px rgba(140,50,20,0.25)"><div style="font-size: 14px; line-height: 1.3; font-weight: 600">첫 강의</div><div style="margin-top: 3px; font-size: 25px; line-height: 1.2; font-weight: 800; letter-spacing: -0.04em; white-space: nowrap">1월 14일(목)<br>저녁 7시</div></div>
-    <div style="margin-top: 9px; font-size: 14px; line-height: 1.45"><span style="font-weight: 800">이후 1/28 · 2/18 · 2/25</span><br>목요일 저녁 7시, 총 4회</div>
-    <div style="margin-top: 12px; font-size: 14px; line-height: 1.42"><span style="font-size: 18px; line-height: 1.35; font-weight: 800; letter-spacing: -0.03em">역삼 본사로 모십니다</span><br><span style="font-weight: 800; color: #B02C0A">간단한 식사와 소정의<br>선물 준비 예정</span><br>선착순 30명, 주차 지원 불가<br>8번 출구 약 300m, 걸어서 6분</div>
+    <div id="hAft" style="margin-top: 9px; font-size: 14px; line-height: 1.45"><span style="font-weight: 800">이후 1/28 · 2/18 · 2/25</span><br>목요일 저녁 7시, 총 4회</div>
+    <div id="hDet" style="margin-top: 12px; font-size: 14px; line-height: 1.42"><span style="font-size: 18px; line-height: 1.35; font-weight: 800; letter-spacing: -0.03em">역삼 본사로 모십니다</span><br><span style="font-weight: 800; color: #B02C0A">간단한 식사와 소정의<br>선물 준비 예정</span><br>선착순 30명, 주차 지원 불가<br>8번 출구 약 300m, 걸어서 6분</div>
   </div>
 
 </div>
+<div id="hMore" hidden style="padding:20px 24px;background:#FFEDE6;font-size:15px;line-height:1.55"><b style="font-size:20px;font-weight:800;letter-spacing:-.04em">역삼 본사로 모십니다</b><br><b style="color:#B02C0A">간단한 식사와 소정의 선물 준비 예정</b><br>이후 1/28 · 2/18 · 2/25, 목요일 저녁 7시, 총 4회<br>선착순 30명, 주차 지원 불가<br>역삼역 8번 출구 약 300m, 걸어서 6분</div>
 <div id="bio" style="box-sizing: border-box; padding: 40px 24px 32px; background: #FFFFFF; display: flex; flex-direction: column; gap: 24px">
   <h2 style="margin: 0; font-size: 28px; line-height: 1.3; font-weight: 800; letter-spacing: -0.045em">성분표를 만드는 쪽과<br>판단하는 쪽을 모두 아는 약사</h2>
   <div style="display: flex; align-items: center; gap: 16px">
@@ -157,9 +159,22 @@ button[disabled]{opacity:.6}
 window.SEMINAR_FORM='https://docs.google.com/forms/d/e/1FAIpQLSc0wRlotgi9i8Wpev3Ua4SUPGbUzjmQyJC7J26hEGHjOL4IJQ/formResponse';
 const E={deal:994534593,ph:1256394751,role:436075508,nm:92604473,tel:1386572354,em:1682218497,way:1623601455,q:570094431,ok:2144125061,ses:1435142775};
 const $=i=>document.getElementById(i),f=$('s-apply'),S=['main','apply','done'];
-const fit=()=>{const z=$('page').style.zoom=innerWidth<600?innerWidth/390:Math.max(.85,Math.min(1.1,innerHeight/850));$('cta').style.maxWidth=390*z+'px'};fit();addEventListener('resize',fit);
+// 첫 화면을 기기 높이에 맞춥니다. 화면이 짧으면 덜 중요한 줄부터 아래로 내리고 병 그림을 줄입니다.
+const hero=()=>{const H=$('hero'),h=innerHeight,w=innerWidth,z=+$('page').style.zoom||1,U=(h-$('cta').offsetHeight)/z;
+ for(const i of['hBand','hBub','hAft','hDet'])$(i).hidden=false;$('page').classList.remove('hs','xs');for(const i of['hero','hHead','hBub','hH1','mocol','mov','moagain'])for(const k of['height','top','fontSize','transform'])$(i).style[k]=O[i][k];$('hMore').hidden=true;
+ if(U>=750||$('s-main').hidden)return;
+ $('page').classList.add('hs');const ht=e=>e.getBoundingClientRect().height/H.getBoundingClientRect().width*390;
+ let y=0;for(const off of[[],['hBand'],['hDet'],['hDet','hBand'],['hDet','hBand','hBub'],['hDet','hBand','hBub','hAft']]){
+  for(const i of['hBand','hBub','hAft','hDet'])$(i).hidden=off.includes(i);$('page').classList.toggle('xs',off.length===4);const small=U<560,f=small?41:46;$('hH1').style.fontSize=f+'px';
+  const T=U<480?12:18,bub=$('hBub').hidden?0:46,band=$('hBand').hidden?0:44,c=ht($('mocol')),need=T+36+10+bub+f*2.32+12+c+10+band,gap=Math.max(0,Math.min(16,(U-need)/3));
+  if(need<=U||off.length===4){H.style.height=Math.max(U,need)+'px';y=T;$('hHead').style.top=y+'px';y+=46+gap;if(bub){$('hBub').style.top=y+'px';y+=bub+gap*.5}$('hH1').style.top=y+'px';y+=f*2.32+12+gap;$('mocol').style.top=y+'px';$('moagain').style.top=y-(f===41?52:8)+'px';
+   const bot=Math.max(U,need)-band-8,k=Math.min(1,(bot-y+6)/457);const rest=$('mocol').style.visibility==='visible';$('mov').style.transform=`translate(${rest?0:-195*(1-k)}px,${y-6-255*k}px) scale(${k})`;$('hMore').hidden=!$('hDet').hidden;break}}};
+const O={};for(const i of['hero','hHead','hBub','hH1','mocol','mov','moagain'])O[i]=(({height,top,fontSize,transform})=>({height,top,fontSize,transform}))($(i).style);
+let lw=0,lh=0;const fit=()=>{const w=innerWidth,h=innerHeight;if(w===lw&&w<600&&Math.abs(h-lh)<130)return;lw=w;lh=h;const z=w<600?w/390:h<500?Math.max(.6,(h-78)/425):Math.max(.9,Math.min(1.3,(h-78)/700));$('page').style.zoom=z;$('cta').style.maxWidth=390*z+'px';hero()};fit();addEventListener('resize',fit);
+// 해부 장면이 끝나 글이 나타나면 가운데 있던 병을 오른쪽 자리로 옮깁니다.
+{let v='';new MutationObserver(()=>{const n=$('mocol').style.visibility;if(n!==v){v=n;hero()}}).observe($('mocol'),{attributes:true,attributeFilter:['style']})}
 let sent=false;
-const show=s=>{for(const x of S)$('s-'+x).hidden=x!==s;$('cta').hidden=s!=='main';scrollTo(0,0)};
+const show=s=>{for(const x of S)$('s-'+x).hidden=x!==s;$('cta').hidden=s!=='main';if(s==='main')hero();scrollTo(0,0)};
 const route=()=>{const h=location.hash.slice(1);show(h==='apply'?'apply':h==='done'&&sent?'done':'main');if(h==='bio')$('bio').scrollIntoView()};
 addEventListener('hashchange',route);
 const go=s=>{if(location.hash==='#'+s)route();else location.hash=s};
@@ -188,7 +203,7 @@ f.addEventListener('submit',async e=>{
  catch(x){$('net').hidden=false;$('net').scrollIntoView({block:'center'})}
  finally{b.disabled=false;upd()}
 });
-hi();upd();route();
+hi();upd();route();if(document.fonts)document.fonts.ready.then(()=>{if(!$('s-main').hidden)hero()});
 }
-</script><script src="mo/mo.js?v=4"></script>
+</script><script src="mo/mo.js?v=5"></script>
 </body></html>
