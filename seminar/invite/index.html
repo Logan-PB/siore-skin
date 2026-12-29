@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>약사님을 초대합니다 | 파마브로스</title><meta name="robots" content="noindex"><meta name="theme-color" content="#FFD3BF">
+<meta name="description" content="K-뷰티 해부하기, 1월 14일(목) 저녁 7시 역삼 본사">
+<meta property="og:type" content="website"><meta property="og:title" content="약사님께 초대장이 도착했습니다"><meta property="og:description" content="K-뷰티 해부하기, 1월 14일(목) 저녁 7시 역삼 본사">
+<meta property="og:image" content="https://logan-pb.github.io/siore-skin/seminar/invite/og.jpg"><meta property="og:url" content="https://logan-pb.github.io/siore-skin/seminar/invite/">
+<style>
+@font-face{font-family:P;font-weight:600;src:url(../Pretendard-SemiBold.woff2) format("woff2");font-display:swap}
+@font-face{font-family:P;font-weight:800;src:url(../Pretendard-ExtraBold.woff2) format("woff2");font-display:swap}
+*{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden}
+body{font-family:P,"Apple SD Gothic Neo",sans-serif;font-weight:600;color:#1F1013;background:#FFD3BF;word-break:keep-all;-webkit-tap-highlight-color:transparent}
+button,a{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer}
+:focus-visible{outline:3px solid #1F1013;outline-offset:3px}
+#stage{--w:min(100vw,calc(100dvh*.56),460px);position:relative;height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#top{text-align:center;transition:opacity .4s}
+#top p{font-size:calc(var(--w)*.043)}#top h1{font-size:calc(var(--w)*.098);font-weight:800;letter-spacing:-.05em;line-height:1.2;margin-top:.15em}
+#env{position:relative;width:calc(var(--w)*.84);height:calc(var(--w)*.6);margin:calc(var(--w)*.2) 0 calc(var(--w)*.12);perspective:1200px;padding:0;display:block;transition:transform .8s cubic-bezier(.4,0,.2,1)}
+#env>*{position:absolute}
+.back{inset:0;background:#B52F0C;border-radius:calc(var(--w)*.025)}
+#card{left:5%;right:5%;top:5%;height:93%;background:#fff;border-radius:calc(var(--w)*.02);z-index:2;padding:7% 6%;text-align:left;box-shadow:0 6px 18px #78280f30;transition:transform .8s cubic-bezier(.3,.8,.3,1) .45s}
+#card img{height:calc(var(--w)*.062);display:block}#card b{display:block;font-weight:800;font-size:calc(var(--w)*.074);letter-spacing:-.05em;line-height:1.2;margin-top:.45em}#card span{display:block;font-size:calc(var(--w)*.04);margin-top:.5em;color:#C2340F}
+.front{inset:0;width:100%;height:100%;z-index:3;filter:drop-shadow(0 calc(var(--w)*.03) calc(var(--w)*.04) #78280f3a)}
+#flap{left:0;top:0;width:100%;height:62%;z-index:4;transform-origin:50% 0;transition:transform .55s cubic-bezier(.5,0,.3,1),z-index 0s .28s}
+#seal{left:50%;top:60%;width:calc(var(--w)*.17);height:calc(var(--w)*.17);margin:calc(var(--w)*-.085) 0 0 calc(var(--w)*-.085);border-radius:50%;background:#1F1013;z-index:5;display:flex;align-items:center;justify-content:center;transition:opacity .2s,transform .2s;box-shadow:0 4px 12px #0004}
+#seal img{width:62%;filter:brightness(0) invert(1)}
+#openb{background:#1F1013;color:#fff;border-radius:99px;font-weight:800;font-size:calc(var(--w)*.05);padding:.95em 2.2em;transition:opacity .3s}
+#direct{margin-top:calc(var(--w)*.05);font-size:calc(var(--w)*.04);padding:.6em 1em;text-underline-offset:4px;transition:opacity .3s}
+@keyframes nod{0%,72%,100%{transform:none}78%{transform:rotate(-1.6deg)}84%{transform:rotate(1.6deg)}90%{transform:rotate(-1deg)}}
+body.idle #env{animation:nod 3s infinite}
+.go #top,.go #openb,.go #direct{opacity:0;pointer-events:none}.go #seal{opacity:0;transform:scale(.5)}
+.go #flap{transform:rotateX(180deg);z-index:1}.go #card{transform:translateY(-58%)}.go #env{transform:translateY(calc(var(--w)*.12))}
+#film{position:fixed;inset:0;background:#160a0c;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;visibility:hidden;clip-path:inset(38% 14% 42% 14% round 12px);opacity:0}
+.play #film{visibility:visible;opacity:1;clip-path:inset(0 0 0 0 round 0);transition:clip-path .55s cubic-bezier(.4,0,.2,1),opacity .2s}
+#v{width:100%;flex:1;min-height:0;object-fit:contain;display:block}
+.bar{flex:none;width:100%;padding:8px 16px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;justify-content:center}
+.bar button,.bar a{min-height:44px;padding:0 20px;border-radius:99px;background:#1f1013d9;color:#fff;font-size:16px;display:flex;align-items:center;text-decoration:none;border:1.5px solid #ffffff59}.bar a{background:#D2451E;border-color:#D2451E;font-weight:800}
+#prog{position:absolute;left:0;top:0;height:4px;width:0;background:#FF6A42}
+#wait{position:absolute;color:#fff;font-size:17px;display:none}.slow #wait{display:block}
+#end{position:absolute;inset:0;background:#FFFAF4;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px}
+.done #end{display:flex}#end h2{font-size:32px;font-weight:800;letter-spacing:-.04em;line-height:1.3}#end p{font-size:18px;margin-bottom:12px}
+#end a,#end button{width:min(100%,320px);min-height:58px;border-radius:18px;font-size:20px;font-weight:800;display:flex;align-items:center;justify-content:center;text-decoration:none}
+#end a{background:#D2451E;color:#fff}#end button{border:2px solid #1F1013}
+@media(prefers-reduced-motion:reduce){body.idle #env{animation:none}}
+</style></head>
+<body class="idle">
+<main id="stage">
+<div id="top"><p>약사님께 드리는</p><h1>초대장이 도착했습니다</h1></div>
+<button id="env" aria-label="초대장 열기">
+<span class="back"></span>
+<span id="card"><img src="../logo-dark.png" alt="파마브로스"><b>약사님을<br>초대합니다</b><span>K-뷰티 해부하기, 1월 14일(목) 저녁 7시</span></span>
+<svg class="front" viewBox="0 0 420 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L210 170 0 300z" fill="#F2562D"/><path d="M420 0L210 170 420 300z" fill="#F2562D"/><path d="M0 300L190 148q20-15 40 0l190 152z" fill="#FF6A42"/></svg>
+<svg id="flap" viewBox="0 0 420 186" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H420L228 178q-18 14-36 0z" fill="#D2451E"/></svg>
+<span id="seal"><img src="../logo-dark.png" alt=""></span>
+</button>
+<button id="openb">초대장 열기</button>
+<a id="direct" href="../#apply">영상 없이 바로 신청하기</a>
+</main>
+<div id="film"><video id="v" src="film.mp4" playsinline preload="auto"></video><i id="prog"></i><p id="wait">영상을 불러오는 중입니다</p>
+<div class="bar"><button id="snd" aria-pressed="false">소리 끄기</button><a href="../#apply">바로 신청하기</a></div>
+<div id="end"><h2>약사님, 자리를<br>준비해 두겠습니다</h2><p>1월 14일(목) 저녁 7시, 역삼 본사 3층</p><a href="../#apply">참여 신청하기</a><button id="again">영상 다시 보기</button></div></div>
+<script>
+const $=i=>document.getElementById(i),B=document.body.classList,v=$('v'),APPLY='../#apply',LEAD=1.8;
+let shown=false;
+const reveal=()=>{if(shown)return;shown=true;B.add('play')};
+function open_(){if(B.contains('go'))return;B.remove('idle');B.add('go');
+ // the film starts inside the tap, so phones allow its sound; its first 1.8 s are blank and silent while the envelope opens
+ const p=v.play();if(p)p.catch(()=>{v.muted=true;snd();v.play().catch(finish)});
+ setTimeout(()=>{reveal();if(v.currentTime<.2)B.add('slow')},1500)}
+function snd(){$('snd').textContent=v.muted?'소리 켜기':'소리 끄기';$('snd').setAttribute('aria-pressed',v.muted)}
+function finish(){B.add('play','done')}
+$('env').onclick=$('openb').onclick=open_;
+$('snd').onclick=()=>{v.muted=!v.muted;snd()};
+v.ontimeupdate=()=>{if(v.currentTime>.2)B.remove('slow');$('prog').style.width=Math.max(0,(v.currentTime-LEAD)/(v.duration-LEAD)*100)+'%'};
+v.onwaiting=()=>B.add('slow');v.onplaying=()=>B.remove('slow');v.onerror=()=>{if(B.contains('go'))finish()};
+v.onended=()=>{finish();location.href=APPLY};
+$('again').onclick=()=>{B.remove('done');v.currentTime=LEAD;v.play()};
+document.addEventListener('visibilitychange',()=>{if(!B.contains('go')||B.contains('done'))return;document.hidden?v.pause():v.play().catch(()=>{})});
+</script></body></html>
