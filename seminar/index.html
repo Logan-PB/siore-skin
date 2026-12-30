@@ -178,7 +178,7 @@ const val=n=>(f.querySelector(`input[name=${n}]:checked`)||{}).value,g=i=>$(i).v
 const hi=()=>{const d=val('deal');$('hiYes').hidden=d!=='거래 중입니다';$('hiInt').hidden=d!=='강의와 시오레 모두 관심 있습니다';$('hiNo').hidden=d!=='강의만 듣고 싶습니다';$('st4').textContent=d==='거래 중입니다'?'개근 선물':'수강료 환급'};
 f.addEventListener('change',()=>{hi();$('err').hidden=true});
 const upd=()=>{const s1=val('deal')&&g('ph')&&val('role'),s2=val('way'),s3=g('nm')&&/^01\d{8,9}$/.test(g('tel'))&&/^\S+@\S+\.\S+$/.test(g('em')),s4=$('ok').checked;$('d1').hidden=!s1;$('d2').hidden=!s2;$('d3').hidden=!s3;const m=[s1,s2,s3].map((x,i)=>x?0:i+1).filter(Boolean),b=$('sb');b.classList.toggle('wait',!!m.length||!s4);if(!b.disabled)b.textContent=m.length?m.join(', ')+'번을 채우면 신청할 수 있어요':s4?'신청 보내기':'개인정보 동의에 체크해 주세요';
-$('wayT').innerHTML=s2&&$('wayL').checked?'유튜브 실시간 강의입니다. 제출하신 유튜브 계정을 확인한 뒤 시청을 승인해 드립니다.':'<b>가능하시면 본사에서 직접 뵙고 싶습니다.</b><br>선착순 30명, 저녁 식사, 출석 선물, 추첨 이벤트을 준비할 예정입니다.'};
+$('wayT').innerHTML=s2&&$('wayL').checked?'유튜브 실시간 강의입니다. 제출하신 유튜브 계정을 확인한 뒤 시청을 승인해 드립니다.':'<b>가능하시면 본사에서 직접 뵙고 싶습니다.</b><br>선착순 30명, 저녁 식사, 출석 선물, 추첨 이벤트를 준비할 예정입니다.'};
 f.addEventListener('input',upd);f.addEventListener('change',upd);
 const ses=[1,2,3,4].map(i=>$('s'+i));
 // 체크한 날 = 참석이 어려운 날. 폼에는 올 수 있는 회차를 보냅니다.
