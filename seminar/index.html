@@ -182,11 +182,11 @@ $('wayT').innerHTML=s2&&$('wayL').checked?'유튜브 실시간 강의입니다. 
 f.addEventListener('input',upd);f.addEventListener('change',upd);
 const ses=[1,2,3,4].map(i=>$('s'+i));
 // 체크한 날 = 참석이 어려운 날. 폼에는 올 수 있는 회차를 보냅니다.
-const noMsg=()=>{const d=ses.filter(x=>x.checked).map(x=>x.value.match(/\d+월 \d+일/)[0]);$('noMsg').hidden=!d.length;$('noMsg').innerHTML=d.length?'<b>'+d.join(', ')+'</b>은 7일간 다시보기로 보실 수 있습니다.':''};
+const noMsg=()=>{const d=ses.filter(x=>x.checked).map(x=>x.value.match(/\d+월 \d+일/)[0]);$('noMsg').hidden=!d.length;$('noMsg').innerHTML=d.length===4?'<b>네 번 모두 어려우신가요?</b> 오실 수 있는 날을 하루는 남겨주세요.':d.length?'<b>'+d.join(', ')+'</b>은 7일간 다시보기로 보실 수 있습니다.':''};
 for(const x of ses)x.addEventListener('change',noMsg);
 $('tel').addEventListener('input',e=>{const d=e.target.value.replace(/\D/g,'').slice(0,11);if(d!==e.target.value)e.target.value=d});
 f.addEventListener('submit',async e=>{
- e.preventDefault();const b=f.querySelector('button[type=submit]');if(b.disabled)return;
+ e.preventDefault();const b=f.querySelector('button[type=submit]');if(b.disabled)return;if(f.contains(document.activeElement))document.activeElement.blur();
  const bad=[[val('deal'),'시오레 거래 여부를 골라주세요.','dealYes'],[g('ph'),'약국명을 적어주세요.','ph'],[val('role'),'직책을 골라주세요.','roleA'],[g('nm'),'성함을 적어주세요.','nm'],[/^01\d{8,9}$/.test(g('tel')),'휴대폰 번호를 - 없이 숫자만 적어주세요.','tel'],[/^\S+@\S+\.\S+$/.test(g('em')),'이메일 주소를 확인해 주세요.','em'],[!ses.every(x=>x.checked),'네 번 모두 어려우신가요? 오실 수 있는 날을 하루는 남겨주세요.','s1'],[val('way'),'참여 방식을 골라주세요.','wayS'],[$('ok').checked,'개인정보 수집 및 이용에 동의해 주세요.','ok']].find(x=>!x[0]);
  $('err').hidden=!bad;$('net').hidden=true;
  if(bad){$('err').textContent=bad[1];$(bad[2]).focus({preventScroll:true});$(bad[2]).scrollIntoView({block:'center'});return}
